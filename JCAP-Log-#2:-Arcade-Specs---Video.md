@@ -67,7 +67,7 @@
 <p align="center"><b>Screen Blanking</b></p>
 </p>
 
-<p>Within these blanking periods, there are two (again, somewhat anachronistic) events called the <b>front porch</b> and <b>back porch</b>. These are short periods of time before (front porch) and after (back porch) the horizontal and vertical sync pulses where the RGB signals are driven low (i.e. no video). These events were necessary in CRTs because the curved nature of the monitor meant that around the edges of the screen there were pixels that one couldn't see. Blanking the video during these regions meant that image data wasn't being unnecessarily drawn and therefore lost, and also allowed the image's position on the screen to be adjusted. The need for porches has been somewhat removed with the advent of LCDs, which have no non-viewable pixels and in fact for the most part position their images automatically, however they have remained once again for the standard's sake.</p>
+<p>Within these blanking periods, there are two (again, somewhat anachronistic) events called the <b>front porch</b> and <b>back porch</b>. These are short periods of time before (front porch) and after (back porch) the horizontal and vertical sync pulses where the RGB signals are driven low (i.e. no video). These events were necessary in CRTs because the act of whipping the electron beam from one side of the screen to the other is rather violent, and causes the beam to "wobble". By adding extra blanking lines on the porch, this wobble can be allowed to subside before beginning to draw the actual images. The need for porches has been somewhat removed with the advent of LCDs, which don't have electron guns, however they have remained once again for the standard's sake and are used for positioning the image on the screen instead in many cases.</p>
 
 <p align="center">
 <br>
@@ -75,3 +75,25 @@
 <br>
 <p align="center"><b>Anatomy of Screen with Syncs and Porches</b></p>
 </p>
+
+<p>So what is the significance of all this? Well, it turns out a lot of different JAMMA games ran at different vertical resolutions based on the number of blanking lines:</p>
+
+<p align="center"><b>
+262 lines (192 active + <i>70 blanking</i>) x 60 Hz = 15.7 kHz (a few games)<br>
+262 lines (224 active + <i>38 blanking</i>) x 60 Hz = 15.7 kHz (most games)<br>
+262 lines (240 active + <i>22 blanking</i>) x 60 Hz = 15.7 kHz (many games)<br>
+</b></p>
+
+<p>Based on this information it would appear that the vast majority of 15 kHz arcade monitors in the days of JAMMA required at least between 22 and 38 lines worth of blanking to be able to re-position the electron gun at the top of the screen, and most JAMMA games therefore were designed to be compatible with these monitors.</p>
+
+<h3>VGA</h3>
+
+<h2>Conclusion</h2>
+
+<p>With all of this information, some target resolutions can be set as the goals for JCAP:</p>
+
+<p align="center"><b>
+224 x 288 (same resolution used by Pac-Man and Galaga) <br>
+262 lines (224 active + <i>38 blanking</i>) x 60 Hz = 15.7 kHz (most games)<br>
+262 lines (240 active + <i>22 blanking</i>) x 60 Hz = 15.7 kHz (many games)<br>
+</b></p>
