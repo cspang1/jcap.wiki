@@ -88,12 +88,18 @@
 
 <h3>VGA</h3>
 
+<p><b>VGA</b> (<b>V</b>ideo<b>G</b>raphics <b>A</b>rray), proceeded EGA and up until quite recently was the defacto standard for <b>high resolution</b> video (now replaced for the most part by standards such as DVI, HDMI, DisplayPort, and others). It features a ~31 kHz horizontal sync rate, meaning it can display double the vertical resolution of CGA. A typical VGA system can produce displays with any combination of:</p>
+
+<p><b>512 to 800 pixels wide, in 16 colors (including 640, 704, 720, 736, 768...), or<br>
+256 to 400 pixels wide, in 256 colors (including 320, 360, 384...)</b><br>
+with<br>
+<b>200, or 350 to 410 vertical lines (including 400-line) at 70 Hz refresh rate, or<br>
+224 to 256, or 448 to 512 lines (including 240 or 480-line) at 60 Hz refresh rate<br>
+512 to 600 lines at reduced vertical refresh rates (down to 50 Hz, and including e.g. 528, 544, 552, 560, 576-line)</b><br>
+</p>
+
+And that's about all that's applicably unique to VGA. It provides a nice range of resolutions at different refresh rates, and more importantly, is extremely easy these days to find supported in a monitor.
+
 <h2>Conclusion</h2>
 
-<p>With all of this information, some target resolutions can be set as the goals for JCAP:</p>
-
-<p align="center"><b>
-224 x 288 (same resolution used by Pac-Man and Galaga) <br>
-262 lines (224 active + <i>38 blanking</i>) x 60 Hz = 15.7 kHz (most games)<br>
-262 lines (240 active + <i>22 blanking</i>) x 60 Hz = 15.7 kHz (many games)<br>
-</b></p>
+<p>For the purposes of JCAP, a 15 kHz RGBS video output via the JAMMA connector is a given. Many classic arcade games such as <i>Pac-Man</i> and <i>Galaga</i> output a 15 kHz 224x288 pixel (in vertical orientation) video signal, so that will likely be the project baseline.  The amount of memory required to store each screen is immediately recognizable as a concern, especially when dealing with inexpensive microcontrollers, however this is a problem that will be solved or mitigated later. For now, an understanding of the various nuances of retro video signals should be grasped.</p>
