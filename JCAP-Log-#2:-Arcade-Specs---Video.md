@@ -88,6 +88,13 @@
 
 <h3>VGA</h3>
 
+<p align="center">
+<br>
+<img src="http://www.davesarcade.com/images/monitors/vga/6.jpg" alt="JAMMA board outputting VGA video">
+<br>
+<p align="center"><b>JAMMA Board Outputting VGA Video</b></p>
+</p>
+
 <p><b>VGA</b> (<b>V</b>ideo<b>G</b>raphics <b>A</b>rray), proceeded EGA and up until quite recently was the defacto standard for <b>high resolution</b> video (now replaced for the most part by standards such as DVI, HDMI, DisplayPort, and others). It features a ~31 kHz horizontal sync rate, meaning it can display double the vertical resolution of CGA. A typical VGA system can produce displays with any combination of:</p>
 
 <p><b>512 to 800 pixels wide, in 16 colors (including 640, 704, 720, 736, 768...), or<br>
@@ -100,6 +107,20 @@ with<br>
 
 And that's about all that's applicably unique to VGA. It provides a nice range of resolutions at different refresh rates, and more importantly, is extremely easy these days to find supported in a monitor.
 
+<h3>Etc.</h3>
+<p>A couple final notes:</p>
+
+<p>1. Many early games only displayed monochrome graphics, meaning a pixel was only either on or off, one color or the other (usually black and white). This was again a symptom of memory limitations. Today this mode can be taken advantage of to display at larger resolutions than with color graphics, when detail is more important than aesthetics.</p>
+
+<p>2. There is a graphics standard between CGA's (15.75 kHz) "standard" and EGA's (25 kHz) "medium" resolutions: the 16.5 kHz <b>extended resolution</b>. It was virtually never used by arcade games, but now you know.
+
 <h2>Conclusion</h2>
+
+<p align="center">
+<br>
+<img src="https://pbs.twimg.com/media/B0BX6n1CUAARP_S.jpg:large" alt="Various Video Formats">
+<br>
+<p align="center"><b>Various Video Formats</b></p>
+</p>
 
 <p>For the purposes of JCAP, a 15 kHz RGBS video output via the JAMMA connector is a given. Many classic arcade games such as <i>Pac-Man</i> and <i>Galaga</i> output a 15 kHz 224x288 pixel (in vertical orientation) video signal, so that will likely be the project baseline.  The amount of memory required to store each screen is immediately recognizable as a concern, especially when dealing with inexpensive microcontrollers, however this is a problem that will be solved or mitigated later. For now, an understanding of the various nuances of retro video signals should be grasped.</p>
