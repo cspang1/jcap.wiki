@@ -26,6 +26,8 @@
 
 <h3>The Video Arcade Game</h3>
 
+<p> 
+
 <h2>What is JAMMA?</h2>
 <p>Before 1985, most arcade cabinets contained components (printed circuit boards (PCBs), control interfaces, video and sound standards, and power supplies) that were either custom-built or disparate in their implementation. This meant that arcade cabinets were categorically non plug-and-play, so swapping out a different game into a cabinet required a sometimes complete reconfiguration of the internals and therefore a necessarily capable and knowledgeable operator. A need for standardization was recognized, and JAMMA was born.</p>
 
