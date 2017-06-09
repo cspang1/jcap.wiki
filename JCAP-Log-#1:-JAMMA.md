@@ -54,7 +54,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 
 <h3>The Start of an Era</h3>
 
-<p></p>
+<p>In 1971, Bushnell and friend Ted Dabney came to the realization that you didn't necessarily need an entire pre-built computer system for a video game, and in fact one could develop the logic-driving electronics for as little as $100 (70s bucks). With this paradigm they designed and built <i>Computer Space</i>, inspired by the original <i>Spacewar!</i></p>
 
 <h2>What is JAMMA?</h2>
 <p>Before 1985, most arcade cabinets contained components (printed circuit boards (PCBs), control interfaces, video and sound standards, and power supplies) that were either custom-built or disparate in their implementation. This meant that arcade cabinets were categorically non plug-and-play, so swapping out a different game into a cabinet required a sometimes complete reconfiguration of the internals and therefore a necessarily capable and knowledgeable operator. A need for standardization was recognized, and JAMMA was born.</p>
