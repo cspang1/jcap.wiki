@@ -22,7 +22,7 @@
 <br>
 <img src="http://68.media.tumblr.com/c1f00981cdc131adf1bde921e4762830/tumblr_inline_mzs0p5FjNQ1swe3vk.jpg" alt="LaGuardia Smashing Pinball Machine">
 <br>
-<p align="center"><b>Infamous Photo of Mayor LaGuardia Smashing a Pinball Machine<b></p>
+<p align="center"><b>Mayor LaGuardia Smashing a Pinball Machine<b></p>
 </p>
 
 <p>It took the addition of user-control in the form of flippers to start to bring the machines into a better light. The stigma remained, but the innovation signaled the beginning of the transition from games of chance into games of skill. Pinball remained illegal in many areas for years afterwards, and where it wasn't illegal, heavy taxes and regulations limited their use. The pinball machine became a symbol of "rebelling" for youth, spawning cultural tropes such as The Fonz from <i>Happy Days</i>. The controversy surrounding pinball and other coin-operated games largely remained straight through to the 70s. Unfortunately for pinball, however, just as it was finally shaking the stigmas and regaining legalized status, a new force of coin-operated amusement smashed into and permeated American culture like a tidal wave.</p>
@@ -77,4 +77,11 @@ Almost as long as there have been computers, there have been computer games. Tic
 
 <h3>The End of an Era</h3>
 
-<p>Someone once said that all good things must come to an end, and in historical fashion in 1983, the arcade game and video game industry as a whole discovered it was not immune. What started the great video game crash can best be summed up in one phrase: market oversaturation. There were simply too many arcades, with owners often ordering far more machines than their players could ever play. For every great game released there were a hundred duds on its coattails. Players were pumping their quarters into a game, getting great at it, then dropping it. Even the production of smash hits like <i>Space Invaders</i> were being halted because simply no one wanted them any more. Some game makers attempted to ameliorate the doldrum by simply increasing the difficulty of their games, but this often served to instead turn away large numbers of casual players. Game manufacturers faced a dilemma: in the same way a relatively small number of alcoholics drive the majority of the alcohol industry's profits, the relatively small number of hardcore arcade gamers drove a large proportion of the arcade industry's profits. Make a game too easy, and these individuals would move on quickly from a game. Make it too hard, and you shut out the casual gamers. ****** But while the oversaturation of the market certaintly initiated the crash, </p>
+<p>Someone once said that all good things must come to an end, and in historical fashion in 1983, the arcade game and video game industry as a whole discovered it was not immune. What started the great video game crash can best be summed up in one phrase: market oversaturation. There were simply too many arcades, with owners often ordering far more machines than their players could ever play. For every great game released there were a hundred duds on its coattails. Players were pumping their quarters into a game, getting great at it, then dropping it. Even the production of smash hits like <i>Space Invaders</i> were being halted because simply no one wanted them any more. Some game makers attempted to ameliorate the doldrum by simply increasing the difficulty of their games, but this often served to instead turn away large numbers of casual players. Game manufacturers faced a dilemma: in the same way a relatively small number of alcoholics drive the majority of the alcohol industry's profits, the relatively small number of hardcore arcade gamers drove a large proportion of the arcade industry's profits. Make a game too easy, and these individuals would move on quickly from a game. Make it too hard, and you shut out the casual gamers. But while this dichotomy and the oversaturation of the market certaintly initiated the crash, it took a specter of decade's past to truly sink the industry.</p>
+
+<p align="center">
+<br>
+<img src="http://www.us-way.de/x-arcade/bilder/automatenfriedhof4.jpg" alt="Discarded Arcade Machines">
+<br>
+<p align="center"><b>Discarded Arcade Machines</b></p>
+</p>
