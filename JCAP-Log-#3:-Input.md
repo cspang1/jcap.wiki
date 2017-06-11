@@ -1,4 +1,4 @@
-<h1>Input System</h1>
+<h1>Input</h1>
 
 <br>
 <p align="center"><img src="https://www.homeleisuredirect.com/Assets/HLD/User/7170-Pac-Man%20Arcade%20Controls%202.jpg" alt="Arcade Controls"></p>
