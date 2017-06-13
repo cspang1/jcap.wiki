@@ -1,6 +1,6 @@
 <h1>Video Part 2</h1>
 <br>
-<p align="center"><img src="https://cdn.instructables.com/FRB/OKYO/FW39KL7C/FRBOKYOFW39KL7C.MEDIUM.jpg" alt="Arcade Monitor"></p>
+<p align="center"><img src="http://s13.postimg.org/gvpwb1rbb/VGA_signal_format.gif" alt="VGA Waveform"></p>
 <h2>Video</h2>
 <p>Easily the most complex aspect of JCAP, video output is the interface between the arcade game and user enjoyment. When working with tens of thousand of pixels, with multi-bit color depths, you can quickly reach <b>gigabytes</b> of video data that needs to be generated, stored, and processed (just take a look at the amount of video RAM (VRAM) modern graphics cards have). There are of course myriad methods and tricks to reducing the video data footprint, but before investigating those, the fundamental behavior of video itself must be understood.</p>
 
