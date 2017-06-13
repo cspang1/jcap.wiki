@@ -15,7 +15,7 @@ Some more detailed information on VGA timing is necessary to produce the signals
 <p>Using the target classic arcade resolution of <b>288 x 224</b>, the following characteristics can be enumerated</p>
 
 <table>
-<caption>First Way</caption>
+<caption>VGA Signal Timing</caption>
     <tr>
        <th>Resolution</th>
          <td>288 x 224</td>
