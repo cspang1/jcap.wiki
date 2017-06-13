@@ -1,10 +1,13 @@
 <h1>Video Part 2</h1>
 <br>
 <p align="center"><img src="http://s13.postimg.org/gvpwb1rbb/VGA_signal_format.gif" alt="VGA Waveform"></p>
-<h2>Video</h2>
-<p>Easily the most complex aspect of JCAP, video output is the interface between the arcade game and user enjoyment. When working with tens of thousand of pixels, with multi-bit color depths, you can quickly reach <b>gigabytes</b> of video data that needs to be generated, stored, and processed (just take a look at the amount of video RAM (VRAM) modern graphics cards have). There are of course myriad methods and tricks to reducing the video data footprint, but before investigating those, the fundamental behavior of video itself must be understood.</p>
-
-<p>As described in the previous log, JAMMA boards output video to the harness via a component video <b>RGBS</b> (<b>R</b>ed, <b>G</b>reen, <b>B</b>lue, and Composite <b>S</b>ync). This output has been often mislabeled as "CGA" or even "EGA", however there are very important differences. To understand why the confusion exists, a brief history lesson is necessary.</p>
+<h2>VGA Video Generation</h2>
+<p>The first video mode to be developed is VGA, due to the wide availability and accessibility of VGA monitors for testing and verification. Knocking out the VGA driver first will anable any potential contributers to more easily work with the project. The question has arisn as to why I don't just repurpose or reuse existing video drivers, and the answer is two-fold:
+[list]
+[li]I want to be able to tailor the graphics driver from scratch as directly as possible for retro arcade games, and[/li]
+[li]It's a good learning experience in the fields of graphics development and assembly programming[/li]
+[/list]
+</p>
 
 <h3>CGA/EGA</h3>
 
