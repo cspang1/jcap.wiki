@@ -2,4 +2,4 @@
   * [JCAP Log #1: A Little History](../wiki/JCAP-Log-%231:-A-Little-History)
   * [JCAP Log #2: JAMMA](../wiki/JCAP-Log-%232:-JAMMA)
   * [JCAP Log #3: Input](../wiki/JCAP-Log-%233:-Input)
-  * [JCAP Log #4: Video](../wiki/JCAP-Log-%234:-Video)
+  * [JCAP Log #4: Video](../wiki/JCAP-Log-%234:-Video-Part-1)
