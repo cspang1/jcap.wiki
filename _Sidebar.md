@@ -3,4 +3,4 @@
   * [JCAP Log #2: JAMMA](../wiki/JCAP-Log-%232:-JAMMA)
   * [JCAP Log #3: Input](../wiki/JCAP-Log-%233:-Input)
   * [JCAP Log #4: Video Part 1](../wiki/JCAP-Log-%234:-Video-Part-1)
-  * [JCAP Log #4: Video Part 2](../wiki/JCAP-Log-%235:-Video-Part-2)
+  * [JCAP Log #5: Video Part 2](../wiki/JCAP-Log-%235:-Video-Part-2)
