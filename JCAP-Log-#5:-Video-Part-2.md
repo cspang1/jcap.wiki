@@ -48,7 +48,7 @@ Some more detailed information on VGA timing is necessary to produce the signals
     </tr>
     <tr>
        <th>Pixel Clock Frequency</th>
-          <td>16 MHz Hz</td>
+          <td>16 MHz</td>
     </tr>
 </table>
 
