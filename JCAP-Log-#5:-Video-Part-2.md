@@ -30,6 +30,30 @@ Some more detailed information on VGA timing is necessary to produce the signals
     </tr>
 </table>
 
+<p>However, to begin development, a more standard video resolution will be targeted from which more esoteric ones such as that above can be extrapolated</p>
+
+<table>
+<caption>VGA Signal Timing</caption>
+    <tr>
+       <th>Resolution</th>
+         <td>512 x 384</td>
+    </tr>
+    <tr>
+       <th>Horizontal Frequency</th>
+          <td>31.55 kHz</td>
+    </tr>
+    <tr>
+       <th>Vertical Frequency</th>
+          <td>60 Hz</td>
+    </tr>
+    <tr>
+       <th>Pixel Clock Frequency</th>
+          <td>16 MHz Hz</td>
+    </tr>
+</table>
+
+<p>Starting with the more standard resolution ensures that any problems encountered during development aren't due to an incompatibility with the test monitor/equipment.</p>
+
 <p align="center">
 <br>
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/IBM_Color_Graphics_Adapter.jpg/1200px-IBM_Color_Graphics_Adapter.jpg" alt="CGA Board">
