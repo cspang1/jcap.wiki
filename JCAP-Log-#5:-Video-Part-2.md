@@ -36,11 +36,11 @@ Some more detailed information on VGA timing is necessary to produce the signals
 <caption>VGA Signal Timing</caption>
     <tr>
        <th>Resolution</th>
-         <td>512 x 384</td>
+         <td>640 x 480</td>
     </tr>
     <tr>
        <th>Horizontal Frequency</th>
-          <td>31.55 kHz</td>
+          <td>31.46875 kHz</td>
     </tr>
     <tr>
        <th>Vertical Frequency</th>
@@ -48,7 +48,7 @@ Some more detailed information on VGA timing is necessary to produce the signals
     </tr>
     <tr>
        <th>Pixel Clock Frequency</th>
-          <td>16 MHz</td>
+          <td>25.175 MHz</td>
     </tr>
 </table>
 
