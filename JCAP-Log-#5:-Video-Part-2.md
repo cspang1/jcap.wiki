@@ -60,3 +60,8 @@ Some more detailed information on VGA timing is necessary to produce the signals
 <br>
 <p align="center"><b>CGA Display Board<b></p>
 </p>
+
+<img src="https://i.imgur.com/dysN99I.png" alt="VGA Signal Waveform 1">
+<img src="https://i.imgur.com/4YO03P8.png" alt="VGA Signal Waveform 2">
+<img src="https://i.imgur.com/MSFUjeV.png" alt="VGA Signal Waveform 3">
+
