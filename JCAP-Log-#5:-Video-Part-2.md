@@ -36,8 +36,10 @@ Some more detailed information on VGA timing is necessary to produce the signals
 
 <p>The most piece of important to take away from this table is the pixel clock frequency. This value tells us exactly the rate at which the bits have to be banged out of the microcontroller. Once this pixel rate has been established, the timings for the active video, sync pulses, and all the porches in-between can be generated. But how?</p>
 
-<h3>The Propeller Video Generator</h3>
-<p>Let's assume an unpleasant scenario where we have to manually toggle the various VGA signals manually, pin-by-pin. Toggle for Hsync, toggle for VSync, toggle to change between all 64 possible 6-bit RGB color combinations (right now we're working with an 8-bit VGA signal from the Propeller, meaning 6 bits for color in the form of RRGGBB and 2 sync signals for HSync and VSync giving RRGGBBHV)... doesn't sound appealing. As a matter of fact, for most practical cases it's not even possible! Consider the absolute *maximum*</p>
+<h2>The Propeller Video Generator</h3>
+<h3>Why it's necessary</h2>
+<p>Let's assume an unpleasant scenario where we have to manually toggle the various VGA signals, pin-by-pin. Toggle for Hsync, toggle for VSync, toggle to change between all 64 possible 6-bit RGB color combinations (right now we're working with an 8-bit VGA signal from the Propeller, meaning 6 bits for color in the form of RRGGBB and 2 sync signals for HSync and VSync giving RRGGBBHV)... doesn't sound appealing. As a matter of fact, for most practical cases it's not even possible! Consider the absolute <i>maximum</i> rate at which you can even toggle a pin using the <b>mov</b> instruction: 1 second/(CLK_FREQ/CLK_PER_INSTR/2). For an 80 MHz clock, and at 4 clock cycles per instruction, this would mean the smallest period of a pulse would be 100 ns. That's 10 MHz at BEST; not even half the bandwidth we need to generate our 25.175 MHz VGA signal.</p>
+<h3>So what does it do?</h2>
 
 <img src="https://i.imgur.com/dysN99I.png" alt="VGA Signal Waveform 1">
 <img src="https://i.imgur.com/4YO03P8.png" alt="VGA Signal Waveform 2">
