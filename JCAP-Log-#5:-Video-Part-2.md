@@ -34,12 +34,10 @@ Some more detailed information on VGA timing is necessary to produce the signals
     </tr>
 </table>
 
-<p align="center">
-<br>
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/IBM_Color_Graphics_Adapter.jpg/1200px-IBM_Color_Graphics_Adapter.jpg" alt="CGA Board">
-<br>
-<p align="center"><b>CGA Display Board<b></p>
-</p>
+<p>The most piece of important to take away from this table is the pixel clock frequency. This value tells us exactly the rate at which the bits have to be banged out of the microcontroller. Once this pixel rate has been established, the timings for the active video, sync pulses, and all the porches in-between can be generated. But how?</p>
+
+<h3>The Propeller Video Generator</h3>
+<p>Let's assume an unpleasant scenario where we have to manually toggle the various VGA signals manually, pin-by-pin. Toggle for Hsync, toggle for VSync, toggle to change between all 64 possible 6-bit RGB color combinations (right now we're working with an 8-bit VGA signal from the Propeller, meaning 6 bits for color in the form of RRGGBB and 2 sync signals for HSync and VSync giving RRGGBBHV)... doesn't sound appealing. As a matter of fact, for most practical cases it's not even possible! Consider the absolute *maximum*</p>
 
 <img src="https://i.imgur.com/dysN99I.png" alt="VGA Signal Waveform 1">
 <img src="https://i.imgur.com/4YO03P8.png" alt="VGA Signal Waveform 2">
