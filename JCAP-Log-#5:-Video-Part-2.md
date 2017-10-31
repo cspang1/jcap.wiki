@@ -135,19 +135,19 @@ We can see how the min and max output ranges of the PLL are calculated from this
 
 * PLLOUT = PLLIN * 16 * PLLDIV
 * PLLIN = (FRQA * CLKFRQ)/(2^32) [remember: the MSB, or the 32nd bit, of PHSA is the one that is ingested by the PLL]
+* ∴ PLLOUT = 16 * PLLDIV * [(FRQA * CLKFRQ)/(2^32)]
+* ∴ <b>FRQX = (2^28 * PLLOUT)/(PLLDIV * CLKFREQ)</b>
 
-<p>Therefore:</p>
+<p>And if:</p>
 
-* PLLOUT = 16 * PLLDIV * [(FRQA * CLKFRQ)/(2^32)]
-* or
-* FRQX = (2^28 * PLLOUT)/(PLLDIV * CLKFREQ)
-* With:
-* PLLOUT = 25,175,000 (25.175 MHz)
-* PLLDIV = 1 ÷ 4 (referencing from table)
-* CLKFREQ = 80,000,000 (80 MHz)
-* Then:
-* FRQX = (2^28 * 25,175,000)/[(1/4) * 80,000,000]
-* FRQX = 337,893,130 
+* <b>PLLOUT = 25,175,000 (25.175 MHz)</b>
+* <b>PLLDIV = 1 ÷ 4 (referencing from table)</b>
+* <b>CLKFREQ = 80,000,000 (80 MHz)</b>
+
+<p>Then:</p>
+
+* <b>FRQX = (2^28 * 25,175,000)/[(1/4) * 80,000,000]</b>
+* ∴ <b>FRQX = 337,893,130</b>
 
 <img src="https://i.imgur.com/dysN99I.png" alt="VGA Signal Waveform 1">
 <img src="https://i.imgur.com/4YO03P8.png" alt="VGA Signal Waveform 2">
