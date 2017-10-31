@@ -65,11 +65,13 @@ Some more detailed information on VGA timing is necessary to produce the signals
 
 <h4>Counter A and the PLL</h4>
 
+***
+
 <p>The first thing to configure is the PLL mode of Counter A. The PLL mode works by adding a user-defined frequency in the <b>frqa</b> register to the current value in a 32-bit accumulation register, <b>phsa</b> (such that <b>phsa = phsa + frqa</b>). The MSB of this register is used as the input for the PLL itself, so the rate at which the PLL input is toggled (aka the rate that the MSB of <b>phsa</b> is toggled) is dependent upon the size of the value in <b>frqa</b> (higher values will result in a faster-toggling PLL input, and vice-versa), and the <b>phsa</b> register rolls back to zero on overflow.</p>
 
 <p align="center">
 <br>
-<img src="https://i.imgur.com/9VE5vJf.png" alt="Counter A PLL Mode Block Diagram">
+<img src="https://i.imgur.com/9VE5vJf.png?1" alt="Counter A PLL Mode Block Diagram">
 <br>
 <p align="center"><b>Counter A PLL Mode Block Diagram</b></p>
 </p>
@@ -169,12 +171,28 @@ We can see how the min and max output ranges of the PLL are calculated from this
 * <b>FRQA = (2^28 * 25,175,000)/[(1/4) * 80,000,000]</b>
 * ∴ <b>FRQA = 337,893,130</b>
 
-<p>It may seem like an excessive number of indirect steps to get from A to B here, but it's a powerful paradigm that allows for precision. </p>
+<p>Therefore, by starting the Counter A module in PLL mode via the <b>ctra</b> control register, and setting the <b>frqa</b> register to <b>337,893,130</b>, our Counter A module will run with an output of 25.175 MHz for use by the Video Generator. It may seem like an excessive number of indirect steps to get from A to B here, but it's a powerful paradigm that allows for precision. </p>
 
 <h4>The Video Generator</h4>
 
-<img src="https://i.imgur.com/dysN99I.png" alt="VGA Signal Waveform 1">
-<img src="https://i.imgur.com/4YO03P8.png" alt="VGA Signal Waveform 2">
-<img src="https://i.imgur.com/MSFUjeV.png" alt="VGA Signal Waveform 3">
-<img src="https://i.imgur.com/oB0AHgj.png" alt="VGA Signal Waveform 4">
+***
 
+<p>With the Counter A module properly set-up, configuration of the Video Generator can be performed. Two registers are necessary for producing a VGA signal with the generator: <b>vcfg</b> (the video generator control register) and <b>vscl</b> (the video scale register). The control register serves the same purpose for the generator as <b>ctra</b> does for the counter; setting it up in the correct mode for our uses. In the case of the generator control register, this means: 
+
+* setting the mode to VGA,
+* specifying the color depth (1 bit per pixel for 2-color mode or 2 bits per pixel for 4-color mode), and
+* specifying which GPIO pins to output the 8-bit signal on. 
+
+It also has fields for TV video signal attributes, which are "don't cares" for VGA mode.</p>
+
+<p>The <b>vscl</b> register is used to set the pixel and frame output rates for the generator. To understand what this means, you have to understand the final critical element of the Video Generator: the <b>waitvid</b> instruction. This instruction is how we actually send data to the generator to be outputted to our screen, and takes two arguments: 
+
+* a long containing the address of a 32-bit color palette (4 8-bit colors for 4-color mode, or the lower two bytes contain 2 8-bit colors for 2-color mode)</p>
+* a long containing the address of a 32-bit pixel pattern (16 2-bit pixels, or 32 1-bit pixels)
+
+Each 1 or 2-bit pixel in the pixel pattern indexes the color palette, with 0 being the lowest byte. For example, given a color palette containing <b>red_green_blue_black</b>, a 2-bit pixel of <b>01</b> in the pixel pattern would reference blue in 4-color mode. In 2-color mode, the red and green color bytes wouldn't be accessible (1-bit pixels can only be 1 or 0; blue or black in our example). The <b>waitvid</b> instruction sends the color palette and pixel pattern to the Video Generator which takes each 1 or 2-bit pixel in the pixel pattern starting with the LSB, determines which color it references in the color palette, and outputs that color on the GPIO pins. This means you could change what colors are printed to the screen by changing the color palette, or change which pixels are printed to the screen by changing the pixel pattern. So how does the <b>vscl</b> register fit in?</p>
+
+<p><b>vscl</b> tells the Video Generator what rate to print the pixels at, and how many to print. But wait, didn't we just set the Counter A module up to GIVE the generator the pixel clock to us? And didn't we just learn that the <b>waitvid</b>
+ instruction prints out specifically either 16 or 32 pixels depending on the color mode? Absolutely! But being able to change the video scale register on the fly allows for some neat instruction-saving tricks to simplify code by giving us very fine control over the Video Generator's output.</p>
+
+<p>Assuming 4-color mode (16 2-bit pixels in the color pattern), the default behavior of <b>waitvid</b> can be implemented by simply setting <b>vscl</b> for <b>1 clock per pixel</b> and <b>16 clocks per frame</b>. This would result in the Video Generator printing 16 pixels, with each pixel outputting at a rate of 25.175 MHz. And this is in fact exactly how you would want to print the visible parts of an image at a 640x480 resolution @ 60 Hz: a 1:1 ratio of pixels to the pixel clock as God intended. So why would you bother changing it at all?</p>
