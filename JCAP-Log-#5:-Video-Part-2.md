@@ -177,8 +177,6 @@ We can see how the min and max output ranges of the PLL are calculated from this
 
 ***
 
-<i>Note: 8-bit VGA colors are mentioned multiple times here. The two lowest bits of these colors in memory are actually used for horizontal and vertical sync, with the upper 6 bits being RRGGBB for an actual color depth of 6 bits, but we still call this 8-bit VGA.</i> 
-
 <p>With the Counter A module properly set-up, configuration of the Video Generator can be performed. Two registers are necessary for producing a VGA signal with the generator: <b>vcfg</b> (the video generator control register) and <b>vscl</b> (the video scale register). The control register serves the same purpose for the generator as <b>ctra</b> does for the counter; setting it up in the correct mode for our uses. In the case of the generator control register, this means: 
 
 * setting the mode to VGA,
