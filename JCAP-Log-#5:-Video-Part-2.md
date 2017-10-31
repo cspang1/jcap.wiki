@@ -185,7 +185,7 @@ We can see how the min and max output ranges of the PLL are calculated from this
 
 It also has fields for TV video signal attributes, which are "don't cares" for VGA mode.</p>
 
-<p>The <b>vscl</b> register is used to set the pixel and frame output rates for the generator. To understand what this means, you have to understand the final critical element of the Video Generator: the <b>waitvid</b> instruction. This instruction is how we actually send data to the generator to be outputted to our screen. When called, it <b>wait</b>s for the <b>vid</b>eo generator to finish printing the pixels from the previous </b>waitvid</b> and then sends its pixels. It takes two arguments: 
+<p>The <b>vscl</b> register is used to set the pixel and frame output rates for the generator. To understand what this means, you have to understand the final critical element of the Video Generator: the <b>waitvid</b> instruction. This instruction is how we actually send data to the generator to be outputted to our screen. When called, it <b>wait</b>s for the <b>vid</b>eo generator to finish printing the pixels from the previous <b>waitvid</b> and then sends its pixels. It takes two arguments: 
 
 * a long containing the address of a 32-bit color palette (4 8-bit colors for 4-color mode, or the lower two bytes contain 2 8-bit colors for 2-color mode)</p>
 * a long containing the address of a 32-bit pixel pattern (16 2-bit pixels, or 32 1-bit pixels)
