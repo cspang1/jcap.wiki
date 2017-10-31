@@ -133,18 +133,21 @@ We can see how the min and max output ranges of the PLL are calculated from this
 <p>Our target clock rate of 25.175 MHz falls within the 1÷4 divider range, so we will use that as our divider. Finally,
  simple arithmetic is used to calculate the value to put into <b>frqa</b>:</p>
 
- * PLLOUT = PLLIN * 16 * PLLDIV
- * PLLIN = (FRQA * CLKFRQ)/(2^32) [remember: the MSB, or the 32nd bit, of PHSA is the one that is ingested by the PLL]
+* PLLOUT = PLLIN * 16 * PLLDIV
+* PLLIN = (FRQA * CLKFRQ)/(2^32) [remember: the MSB, or the 32nd bit, of PHSA is the one that is ingested by the PLL]
+
 <p>Therefore:</p>
- * PLLOUT = 16 * PLLDIV * [(FRQA * CLKFRQ)/(2^32)]
- * or
- * FRQX = (2^28 * PLLOUT)/(PLLDIV * CLKFREQ)
- * With:
- ** PLLOUT = 25,175,000 (25.175 MHz)
- ** PLLDIV = 1 ÷ 4 (referencing from table)
- ** CLKFREQ = 80,000,000 (80 MHz)
- * FRQX = (2^28 * 25,175,000)/[(1/4) * 80,000,000]
- * FRQX = 337,893,130 
+
+* PLLOUT = 16 * PLLDIV * [(FRQA * CLKFRQ)/(2^32)]
+* or
+* FRQX = (2^28 * PLLOUT)/(PLLDIV * CLKFREQ)
+* With:
+* PLLOUT = 25,175,000 (25.175 MHz)
+* PLLDIV = 1 ÷ 4 (referencing from table)
+* CLKFREQ = 80,000,000 (80 MHz)
+* Then:
+* FRQX = (2^28 * 25,175,000)/[(1/4) * 80,000,000]
+* FRQX = 337,893,130 
 
 <img src="https://i.imgur.com/dysN99I.png" alt="VGA Signal Waveform 1">
 <img src="https://i.imgur.com/4YO03P8.png" alt="VGA Signal Waveform 2">
