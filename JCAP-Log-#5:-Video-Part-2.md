@@ -1,7 +1,9 @@
 <h1>Video Part 2</h1>
 <br>
 <p align="center"><img src="http://s13.postimg.org/gvpwb1rbb/VGA_signal_format.gif" alt="VGA Waveform"></p>
+
 <h2>VGA Video Generation</h2>
+
 <p>The first video mode to be developed is VGA, due to the wide availability and accessibility of VGA monitors for testing and verification. The question has arisen as to why I don't just re-purpose or reuse existing video drivers, and the answer is two-fold:
 <ul>
 <li>I want to be able to tailor the graphics driver from scratch as directly as possible for retro arcade games, and</li>
@@ -37,14 +39,16 @@ Some more detailed information on VGA timing is necessary to produce the signals
 <p>The most piece of important to take away from this table is the pixel clock frequency. This value tells us exactly the rate at which the bits have to be banged out of the microcontroller. Once this pixel rate has been established, the timings for the active video, sync pulses, and all the porches in-between can be generated. But how?</p>
 
 <h2>The Propeller Video Generator</h3>
+
 <h3>Why is it necessary?</h2>
+
 <p>Let's assume an unpleasant scenario where we have to manually toggle the various VGA signals, pin-by-pin. Toggle for Hsync, toggle for VSync, toggle to change between all 64 possible 6-bit RGB color combinations (right now we're working with an 8-bit VGA signal from the Propeller, meaning 6 bits for color in the form of RRGGBB and 2 sync signals for HSync and VSync giving RRGGBBHV)... doesn't sound appealing. As a matter of fact, for most practical cases it's not even possible! Consider the absolute <i>maximum</i> rate at which you can even toggle a pin using the <b>mov</b> instruction: 1 second/(CLK_FREQ/CLK_PER_INSTR/2). For an 80 MHz clock, and at 4 clock cycles per instruction, this would mean the smallest period of a pulse would be 100 ns. That's 10 MHz at BEST; not even half the bandwidth we need to generate our 25.175 MHz VGA signal.</p>
+
 <h3>What does it do?</h2>
-<p>The Video Generator remedies this shortfall by using a phased-lock-loop (PLL) in combination with a counter module to output data at a rate greater than the base clock speed limited by instruction time (toggles are done in hardware, without the constraints of <i>n</i> clock-cycle instruction execution time). The base clock provides the input for the Counter A module, which is configured to use a PLL in combination with a specific frequency to increment (and therefore cause the LSB to toggle each time, creating a clock signal) at a rate between 500 kHz and 128 MHz. This new clock signal is then used by the Video Generator module to generate video data.</p>
-<h3>How does it do it?</h3>
-<p>Between configuring the Counter A module and the Video Generator, there are a few calculations to make, and the two most important numbers needed are what frequency you're starting with and what frequency you're ending with:</p>
+
+<p>The Video Generator remedies this shortfall by using a phased-lock-loop (PLL) in combination with a counter module to output data at a rate greater than the base clock speed limited by instruction time (toggles are done in hardware, without the constraints of <i>n</i> clock-cycle instruction execution time). The base clock provides the input for the Counter A module, which is configured to use a PLL in combination with a specific frequency to increment (and therefore cause the LSB to toggle each time, creating a clock signal) at a rate between 500 kHz and 128 MHz. This new clock signal is then used by the Video Generator module to generate video data. The two most important numbers needed to set-up the counter and PLL are the frequency you're starting with and the frequency you're ending with:</p>
 <table>
-<caption>Video Generation Data</caption>
+<caption>Key Frequencies</caption>
     <tr>
        <th>Base Clock Frequency</th>
           <td>80 MHz</td>
@@ -54,8 +58,21 @@ Some more detailed information on VGA timing is necessary to produce the signals
          <td>25.175 MHz</td>
     </tr>
 </table>
+
+<h3>How does it do it?</h3>
+
+<p>Both Counter A (and by extension its PLL) and the Video Generator have control registers which they use to define their behavior. There are several fields within these registers, however most are extremely straightforward and can be understood easily from the Propeller documentation. Only the more complex aspects of setting up the counter and generator are described here.</p>
+
 <h4>Counter A and the PLL</h4>
-<p>The first thing to configure is the PLL mode of Counter A. The PLL mode works by adding a user-defined frequency in the <b>frqa</b> register to the current value in a 32-bit accumulation register, <b>phsa</b> (such that <b>phsa = phsa + frqa</b>). The MSB of this register is used as the input for the PLL itself, so the rate at which the PLL input is toggled (aka the rate that the MSB of <b>phsa</b> is toggled) is dependent upon the size of the value in <b>frqa</b> (higher values will result in a faster-toggling PLL input, and vice-versa), and the <b>phsa</b> register rolls back to zero on overflow.</p> 
+
+<p>The first thing to configure is the PLL mode of Counter A. The PLL mode works by adding a user-defined frequency in the <b>frqa</b> register to the current value in a 32-bit accumulation register, <b>phsa</b> (such that <b>phsa = phsa + frqa</b>). The MSB of this register is used as the input for the PLL itself, so the rate at which the PLL input is toggled (aka the rate that the MSB of <b>phsa</b> is toggled) is dependent upon the size of the value in <b>frqa</b> (higher values will result in a faster-toggling PLL input, and vice-versa), and the <b>phsa</b> register rolls back to zero on overflow.</p>
+
+<p align="center">
+<br>
+<img src="https://i.imgur.com/9VE5vJf.png" alt="Counter A PLL Mode Block Diagram">
+<br>
+<p align="center"><b>Counter A PLL Mode Block Diagram</b></p>
+</p>
 
 <p>For example, with a base clock rate of 80 MHz and the value 2147483648 (10000000000000000000000000000000) loaded into <b>frqa</b>, the input to the PLL will be a 40 MHz clock signal (each positive edge of the 80 MHz clock will add the <b>frqa</b> value to the <b>phsa</b> register, resulting in the <b>phsa</b> value switching between 2147483648 and rolling over to 0, making the MSB of the register toggle between 1 and 0). This illustrates banally how the <b>frqa</b> and <b>phsa</b> registers work together to create an input for the PLL, but this example PLL input clock rate of 40 MHz isn't actually usable by the PLL. In fact, the PLL will only work with an input clock rate between 4 MHz and 8 MHz due to PLL hardware constraints. But that's ok, because the PLL does the rest of the magic to produce our high clock rates.</p>
 
@@ -149,8 +166,12 @@ We can see how the min and max output ranges of the PLL are calculated from this
 
 <p>Then:</p>
 
-* <b>FRQX = (2^28 * 25,175,000)/[(1/4) * 80,000,000]</b>
-* ∴ <b>FRQX = 337,893,130</b>
+* <b>FRQA = (2^28 * 25,175,000)/[(1/4) * 80,000,000]</b>
+* ∴ <b>FRQA = 337,893,130</b>
+
+<p>It may seem like an excessive number of indirect steps to get from A to B here, but it's a powerful paradigm that allows for precision. </p>
+
+<h4>The Video Generator</h4>
 
 <img src="https://i.imgur.com/dysN99I.png" alt="VGA Signal Waveform 1">
 <img src="https://i.imgur.com/4YO03P8.png" alt="VGA Signal Waveform 2">
