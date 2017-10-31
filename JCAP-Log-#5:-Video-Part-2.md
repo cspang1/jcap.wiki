@@ -136,7 +136,10 @@ We can see how the min and max output ranges of the PLL are calculated from this
 * PLLOUT = PLLIN * 16 * PLLDIV
 * PLLIN = (FRQA * CLKFRQ)/(2^32) [remember: the MSB, or the 32nd bit, of PHSA is the one that is ingested by the PLL]
 * ∴ PLLOUT = 16 * PLLDIV * [(FRQA * CLKFRQ)/(2^32)]
-* ∴ <b>FRQX = (2^28 * PLLOUT)/(PLLDIV * CLKFREQ)</b>
+
+<p>Solving for <b>frqa</b>, we get:</p>
+
+* <b>FRQA = (2^28 * PLLOUT)/(PLLDIV * CLKFREQ)</b>
 
 <p>And if:</p>
 
