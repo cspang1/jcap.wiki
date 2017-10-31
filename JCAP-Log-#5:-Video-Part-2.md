@@ -115,7 +115,7 @@ We can see how the min and max output ranges of the PLL are calculated from this
 <table>
 <caption>Ranges of PLL Outputs per Divider</caption>
     <tr>
-          <th>Dividers:</th>
+          <th></th>
           <th>1 ÷ 128</th>
           <th>1 ÷ 64</th>
           <th>1 ÷ 32</th>
@@ -177,6 +177,8 @@ We can see how the min and max output ranges of the PLL are calculated from this
 
 ***
 
+<i>Note: 8-bit VGA colors are mentioned multiple times here. The two lowest bits of these colors in memory are actually used for horizontal and vertical sync, with the upper 6 bits being RRGGBB for an actual color depth of 6 bits, but we still call this 8-bit VGA.</i> 
+
 <p>With the Counter A module properly set-up, configuration of the Video Generator can be performed. Two registers are necessary for producing a VGA signal with the generator: <b>vcfg</b> (the video generator control register) and <b>vscl</b> (the video scale register). The control register serves the same purpose for the generator as <b>ctra</b> does for the counter; setting it up in the correct mode for our uses. In the case of the generator control register, this means: 
 
 * setting the mode to VGA,
@@ -190,9 +192,48 @@ It also has fields for TV video signal attributes, which are "don't cares" for V
 * a long containing the address of a 32-bit color palette (4 8-bit colors for 4-color mode, or the lower two bytes contain 2 8-bit colors for 2-color mode)</p>
 * a long containing the address of a 32-bit pixel pattern (16 2-bit pixels, or 32 1-bit pixels)
 
-Each 1 or 2-bit pixel in the pixel pattern indexes the color palette, with 0 being the lowest byte. For example, given a color palette containing <b>red_green_blue_black</b>, a 2-bit pixel of <b>01</b> in the pixel pattern would reference blue in 4-color mode. In 2-color mode, the red and green color bytes wouldn't be accessible (1-bit pixels can only be 1 or 0; blue or black in our example). The <b>waitvid</b> instruction sends the color palette and pixel pattern to the Video Generator which takes each 1 or 2-bit pixel in the pixel pattern starting with the LSB, determines which color it references in the color palette, and outputs that color on the GPIO pins. This means you could change what colors are printed to the screen by changing the color palette, or change which pixels are printed to the screen by changing the pixel pattern. So how does the <b>vscl</b> register fit in?</p>
+<p align="center">
+<br>
+<img src="https://i.imgur.com/xuP8NXo.png" alt="The waitvid Instruction">
+<br>
+<p align="center"><b>The waitvid Instruction (Source = Pixel Patter, Destination = Color Palette)</b></p>
+</p>
+
+Each 1 or 2-bit pixel in the pixel pattern indexes the color palette, with 0 being the lowest byte. For example, given a color palette containing <b>red_green_blue_black</b>, a 2-bit pixel of <b>01</b> in the pixel pattern would reference blue in 4-color mode. In 2-color mode, the red and green color bytes wouldn't be accessible (1-bit pixels can only be 1 or 0; blue or black in our example). The <b>waitvid</b> instruction sends the color palette and pixel pattern to the Video Generator which takes each 1 or 2-bit pixel in the pixel pattern starting with the LSB, determines which color it references in the color palette, and outputs that color on the GPIO pins. This means you could change what colors are printed to the screen by changing the color palette, or change which pixels are printed to the screen by changing the pixel pattern. You can use a color palette for sync signals as well in order to generate the off-screen areas of video. So how does the <b>vscl</b> register fit in?</p>
 
 <p><b>vscl</b> tells the Video Generator what rate to print the pixels at, and how many to print. But wait, didn't we just set the Counter A module up to GIVE the generator the pixel clock to us? And didn't we just learn that the <b>waitvid</b>
  instruction prints out specifically either 16 or 32 pixels depending on the color mode? Absolutely! But being able to change the video scale register on the fly allows for some neat instruction-saving tricks to simplify code by giving us very fine control over the Video Generator's output.</p>
 
-<p>Assuming 4-color mode (16 2-bit pixels in the color pattern), the default behavior of <b>waitvid</b> can be implemented by simply setting <b>vscl</b> for <b>1 clock per pixel</b> and <b>16 clocks per frame</b>. This would result in the Video Generator printing 16 pixels, with each pixel outputting at a rate of 25.175 MHz. And this is in fact exactly how you would want to print the visible parts of an image at a 640x480 resolution @ 60 Hz: a 1:1 ratio of pixels to the pixel clock as God intended. So why would you bother changing it at all?</p>
+<p>Assuming 4-color mode (16 2-bit pixels in the color pattern), the default behavior of <b>waitvid</b> can be implemented by simply setting <b>vscl</b> for <b>1 clock per pixel</b> and <b>16 clocks per frame</b>. This would result in the Video Generator printing 16 pixels, with each pixel outputting at a rate of 25.175 MHz. And this is in fact exactly how you would want to print the visible parts of an image at a 640x480 resolution @ 60 Hz: a 1:1 ratio of pixels to the pixel clock as God intended, each visible part of a line requiring <b>640/16=40 waitvid</b> instructions in 4-color mode(or <b>640/32=20 waitvid</b> instructions for 2-color mode). So why would you bother changing it at all?</p>
+
+<p>How about video data we need to print which we know won't change over several "frames". The following table contains 640x480 @ 60 Hz horizontal sync and porch info:</p>
+
+<table>
+<caption>640x480 @ 60 Hz Horizontal Sync/Porch Data</caption>
+    <th></th>
+    <th>Duration (Pixels)</th>
+    <tr>
+       <th>Front porch</th>
+         <td>16</td>
+    </tr>
+    <tr>
+       <th>HSync</th>
+          <td>96</td>
+    </tr>
+    <tr>
+       <th>Back Porch</th>
+          <td>48</td>
+    </tr>
+</table>
+
+<p>Assuming 4-color mode and therefore 16 pixels per <b>waitvid</b>, and <b>vscl</b> set for <b>1 clock per pixel</b> and <b>16 clocks per frame</b>, printing the entire horizontal non-visible screen area would require (16+96+48)/16=<b>10 waitvid instructions</b>. Not the end of the world, but why do in 10 what you can do in 2: one <b>vscl</b> change and one <b>waitvid</b> call? If we know that all 16 front porch pixels are the same, all HSync pixels are the same, and all back porch pixels are the same, we can simply <i>stretch</i> the display of those pixels out by changing the scale. If you look at those durations above, you might notice they all have a common divisor of 16. Dividing them by such gives us a front porch, HSync, and back porch duration of 1, 6, and 3 respectively (for a total of 10). So: if we change <b>vscl</b> so that the number of <b>clocks per frame</b> is <b>160</b>, and <b>clocks per pixel</b> is <b>16</b>, then <b>the next pixel in the pixel pattern will be printed every 16 clocks, and <b>160/16=10 pixels</b> will be printed.</b> And if our pixel pattern contains 1+6+3=10 porch/sync pixels, and we use a color palette containing the porch/sync "colors", we can print:</p>
+
+* 1 16-pixel-long front porch frame
+* 6 16-pixel-long HSync frames
+* 3 16-pixel-long back porch frames
+
+<p>Doing this only even takes up 10 pixels of the 16 one could fit in the pixel pattern, and we can display it using a single <b>waitvid</b> instruction. Usually, for 2 and 4-color modes, the <b>clocks per frame</b> is either 32 or 16 times <b>clocks per pixel</b> when displaying active video. Making the ratio smaller results in only a certain number of pixels in the pixel pattern being displayed (such as the 10 in our horizontal sync example with 10 times the number of frame clocks as pixel clocks), and making this ratio larger causes the most significant bit(s) of the pattern to be repeated until the frame size has been reached (do with that information what you will). The act of changing <b>vscl</b> to change how many pixels are displayed or how long they are displayed will be used extensively when implementing game graphics and upscaling (displaying lower resolution graphics at a higher resolution) later on.</p>
+
+<h2>Conclusion</h2>
+<p>The details of generating video on the Propeller are certainly a lot to digest, and the datasheet is an invaluable resource for understanding what's going on under the hood. But with the counter/PLL and generator details out of the way,
+ the next step is actually pushing a VGA signal with them frame by frame, line by line, screen by screen.</p>
