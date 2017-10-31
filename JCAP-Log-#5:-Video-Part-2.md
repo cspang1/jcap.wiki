@@ -59,7 +59,83 @@ Some more detailed information on VGA timing is necessary to produce the signals
 
 <p>For example, with a base clock rate of 80 MHz and the value 2147483648 (10000000000000000000000000000000) loaded into <b>frqa</b>, the input to the PLL will be a 40 MHz clock signal (each positive edge of the 80 MHz clock will add the <b>frqa</b> value to the <b>phsa</b> register, resulting in the <b>phsa</b> value switching between 2147483648 and rolling over to 0, making the MSB of the register toggle between 1 and 0). This illustrates banally how the <b>frqa</b> and <b>phsa</b> registers work together to create an input for the PLL, but this example PLL input clock rate of 40 MHz isn't actually usable by the PLL. In fact, the PLL will only work with an input clock rate between 4 MHz and 8 MHz due to PLL hardware constraints. But that's ok, because the PLL does the rest of the magic to produce our high clock rates.</p>
 
-<p>To complete the modulation of the clock signal, the PLL itself takes this input and does two things to create the final output: multiplies it by 16, and then multiplies it by a division. </p>
+<p>To complete the modulation of the clock signal, the PLL itself takes this input and does two things to create the final output: multiplies it by 16, and then multiplies it by one of the following divisions: </p>
+
+<table>
+<caption>PLL Input Divisions</caption>
+    <tr>
+          <td>rate ÷ 128</td>
+          <td>rate ÷ 64</td>
+          <td>rate ÷ 32</td>
+          <td>rate ÷ 16</td>
+          <td>rate ÷ 8</td>
+          <td>rate ÷ 4</td>
+          <td>rate ÷ 2</td>
+          <td>rate ÷ 1</td>
+    </tr>
+</table>
+
+We can see how the min and max output ranges of the PLL are calculated from this schema:
+
+<table>
+<caption>PLL Output Range</caption>
+    <tr>
+       <th>Min</th>
+          <td>4 MHz (minimum PLL input clock rate) * 16 * (1/128) = <b>500 KHz</b></td>
+    </tr>
+    <tr>
+       <th>Max</th>
+         <td>8 MHz (maximum PLL input clock rate) * 16 * (1/1) = <b>128 MHz</b></td>
+    </tr>
+</table>
+
+<p>The multiplication by 16 acts as the main clock rate "amplifier", and the various divisions give the user finer control over the final PLL output.</p>
+
+<p>At this point we have all the information we need to configure the Counter A module to convert our 80 MHz base clock signal into our 25.175 MHz pixel clock signal to be used by the video generator. We simply need to determine what value to put into <b>frqa</b> and what divider to use for the PLL. Based on the min and max PLL inputs and possible dividers, choosing the right divider is a simple matter of calculating the min and max possible PLL outputs with each and finding the one our target PLL output falls into:</p>
+
+<table>
+<caption>Ranges of PLL Outputs per Divider</caption>
+    <tr>
+          <th>Dividers:</th>
+          <th>1 ÷ 128</th>
+          <th>1 ÷ 64</th>
+          <th>1 ÷ 32</th>
+          <th>1 ÷ 16</th>
+          <th>1 ÷ 8</th>
+          <th>1 ÷ 4</th>
+          <th>1 ÷ 2</th>
+          <th>1 ÷ 1</th>
+    </tr>
+    <tr>
+         <th>8 MHz (maximum PLL input)</th>
+         <td>1 MHz</td>
+         <td>2 MHz</td>
+         <td>4 MHz</td>
+         <td>8 MHz</td>
+         <td>16 MHz</td>
+         <td>32 MHz</td>
+         <td>64 MHz</td>
+         <td>128 MHz</td>
+    </tr>
+    <tr>
+         <th>4 MHz (minimum PLL input)</th>
+         <td>500 KHz</td>
+         <td>1 MHz</td>
+         <td>2 MHz</td>
+         <td>4 MHz</td>
+         <td>8 MHz</td>
+         <td>16 MHz</td>
+         <td>32 MHz</td>
+         <td>64 MHz</td>
+    </tr>
+</table>
+
+* PLLOUT = 25.175
+* PLLOUT = PLLIN * 16 * PLLDIV
+* PLLIN = (FRQA * CLKFRQ)/(2^32) [remember: the MSB, or the 32nd bit, of PHSA is the one that is ingested by the PLL]
+<p>Therefore:</p>
+* PLLOUT = 16 * PLLDIV * [(FRQA * CLKFRQ)/(2^32)]
+
 <img src="https://i.imgur.com/dysN99I.png" alt="VGA Signal Waveform 1">
 <img src="https://i.imgur.com/4YO03P8.png" alt="VGA Signal Waveform 2">
 <img src="https://i.imgur.com/MSFUjeV.png" alt="VGA Signal Waveform 3">
