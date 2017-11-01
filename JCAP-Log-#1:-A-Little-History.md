@@ -1,6 +1,6 @@
 <p align="center">
 <br>
-<img src="https://digitalraconteurs.files.wordpress.com/2012/02/history-of-video-games.jpg" alt="PONG">
+<img src="https://i.imgur.com/IYRZmUh.jpg" alt="PONG">
 </p>
 
 <p>Before diving into a project focused on building a retro arcade cabinet from scratch, a basic knowledge of the storied history of video arcade games is useful.</p>
@@ -11,7 +11,7 @@
 
 <p align="center">
 <br>
-<img src="http://p2.la-img.com/1171/22305/7743402_1_l.jpg" alt="Baffle Ball">
+<img src="https://i.imgur.com/P3kGlUf.jpg" alt="Baffle Ball">
 <br>
 <p align="center"><b>Baffle Ball<b></p>
 </p>
@@ -20,7 +20,7 @@
 
 <p align="center">
 <br>
-<img src="http://68.media.tumblr.com/c1f00981cdc131adf1bde921e4762830/tumblr_inline_mzs0p5FjNQ1swe3vk.jpg" alt="LaGuardia Smashing Pinball Machine">
+<img src="https://i.imgur.com/ofeCrSz.jpg" alt="LaGuardia Smashing Pinball Machine">
 <br>
 <p align="center"><b>Mayor LaGuardia Smashing a Pinball Machine<b></p>
 </p>
@@ -33,7 +33,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 
 <p align="center">
 <br>
-<img src="https://videogamehistorian.files.wordpress.com/2014/01/midsac-pool.jpg?w=258&h=300" alt="MIDSAC Pool">
+<img src="https://i.imgur.com/ai0AEHW.jpg" alt="MIDSAC Pool">
 <br>
 <p align="center"><b>World's First Virtual Pool Game on the MIDSAC<b></p>
 </p>
@@ -42,7 +42,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 
 <p align="center">
 <br>
-<img src="http://oi61.tinypic.com/9fqmp4.jpg" alt="Tennis for Two">
+<img src="https://i.imgur.com/Efux7l1.jpg" alt="Tennis for Two">
 <br>
 <p align="center"><b>Tennis for Two<b></p>
 </p>
@@ -51,7 +51,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 
 <p align="center">
 <br>
-<img src="https://cdn.arstechnica.net/wp-content/uploads/2011/10/spacewar_-4ea4ffe-intro.jpg" alt="Spacewar!">
+<img src="https://i.imgur.com/hAFuvBN.jpg" alt="Spacewar!">
 <br>
 <p align="center"><b>Spacewar!<b></p>
 </p>
@@ -62,7 +62,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 
 <p align="center">
 <br>
-<img src="https://www.arcade-museum.com/images/112/1124190361.jpg" alt="Computer Space Controls">
+<img src="https://i.imgur.com/hNAlKn7.jpg" alt="Computer Space Controls">
 <br>
 <p align="center"><b><i>Computer Space</i> Controls<b></p>
 </p>
@@ -71,7 +71,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 
 <p align="center">
 <br>
-<img src="http://www.mayhem64.co.uk/gameon/atari_pong.jpg" alt="PONG">
+<img src="https://i.imgur.com/XxrVxao.jpg" alt="PONG">
 <br>
 <p align="center"><b>Atari's first game: <i>PONG</i><b></p>
 </p>
@@ -82,7 +82,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 
 <p align="center">
 <br>
-<img src="http://www.us-way.de/x-arcade/bilder/automatenfriedhof4.jpg" alt="Discarded Arcade Machines">
+<img src="https://i.imgur.com/7JjhEo5.jpg" alt="Discarded Arcade Machines">
 <br>
 <p align="center"><b>Discarded Arcade Machines</b></p>
 </p>
@@ -91,7 +91,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 
 <p align="center">
 <br>
-<img src="https://i.kinja-img.com/gawker-media/image/upload/s--l085QN1K--/c_scale,f_auto,fl_progressive,q_80,w_800/j1uoqjumnnvyuaz4brmh.jpg" alt="E.T. Cartridges">
+<img src="https://i.imgur.com/cJDn09u.jpg" alt="E.T. Cartridges">
 <br>
 <p align="center"><b>Atari Game Cartridges Recovered from New Mexico Landfill</b></p>
 </p>
@@ -100,7 +100,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 
 <p align="center">
 <br>
-<img src="http://www.theriftarcade.com/wp-content/uploads/2014/11/NewRetroArcade-Oculus-Rift-2.jpg" alt="Modern Arcade">
+<img src="https://i.imgur.com/5K4VjO0.jpg" alt="Modern Arcade">
 <br>
 <p align="center"><b>Modern-Day Arcade Keeping the Dream Alive</b></p>
 </p>
