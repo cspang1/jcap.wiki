@@ -55,9 +55,18 @@
 
 <p align="center">
 <br>
-<img src="https://i.stack.imgur.com/MErlN.jpg" alt="Possible Video Circuit" align="center">
+<img src="https://i.stack.imgur.com/MErlN.jpg" alt="Possible Video Circuit" alt="Possible Video Circuit" align="center">
 <br>
 <p align="center"><b>Possible Video Circuit<b></p>
+</p>
+
+<p>A final non-critical but extremely useful aspect of the P8X32A is that fact that its entire design is provided by Parallax, free of charge, in an HDL format which can be loaded onto DE0 FPGA development boards! This means the Propeller 1 can be simulated for development and testing without having to purchase a P8X32A and build it into a circuit. The only drawback is for the DE0-Nano board-compatible version, the ROM character definitions are removed for the design to fit. Even more importantly, IC components can be defined in HDL as well and connected within the design itself, a benefit which will come in handy when developing subsystems that rely on inputs from such components.</p>
+
+<p align="center">
+<br>
+<img src="https://www.terasic.com.tw/attachment/archive/593/image/image_60_thumb.jpg" alt="DE0-Nano FPGA Development Board" align="center">
+<br>
+<p align="center"><b>DE0-Nano FPGA Development Board<b></p>
 </p>
 
 <h1>Conclusion</h1>
