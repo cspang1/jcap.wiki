@@ -46,18 +46,7 @@ Some more detailed information on VGA timing is necessary to produce the signals
 
 <h3>What does it do?</h2>
 
-<p>The Video Generator remedies this shortfall by using a phase-locked loop (PLL) in combination with a counter module to output data at a rate greater than the base clock speed limited by instruction time (toggles are done in hardware, without the constraints of <i>n</i> clock-cycle instruction execution time). The base clock provides the input for the Counter A module, which is configured to use a PLL in combination with a specific frequency to increment (and therefore cause the LSB to toggle each time, creating a clock signal) at a rate between 500 kHz and 128 MHz. This new clock signal is then used by the Video Generator module to generate video data. The two most important numbers needed to set-up the counter and PLL are the frequency you're starting with and the frequency you're ending with:</p>
-<table>
-<caption>Key Frequencies</caption>
-    <tr>
-       <th>Base Clock Frequency</th>
-          <td>80 MHz</td>
-    </tr>
-    <tr>
-       <th>Target Pixel Clock Frequency</th>
-         <td>25.175 MHz</td>
-    </tr>
-</table>
+<p>The Video Generator remedies this shortfall by using a phase-locked loop (PLL) in combination with a counter module to output data at a rate greater than the base clock speed limited by instruction time (toggles are done in hardware, without the constraints of <i>n</i> clock-cycle instruction execution time). The base clock provides the input for the Counter A module, which is configured to use a PLL in combination with a specific frequency to increment (and therefore cause the LSB to toggle each time, creating a clock signal) at a rate between 500 kHz and 128 MHz. This new clock signal is then used by the Video Generator module to generate video data. 
 
 <h3>How does it do it?</h3>
 
