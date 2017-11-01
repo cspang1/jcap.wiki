@@ -1,4 +1,4 @@
-<p align="center"><img src="https://www.homeleisuredirect.com/Assets/HLD/User/7170-Pac-Man%20Arcade%20Controls%202.jpg" alt="Arcade Controls"></p>
+<p align="center"><img src="https://i.imgur.com/4XRKwgh.jpg" alt="Arcade Controls"></p>
 
 <h1>Arcade Controls</h1>
 
@@ -6,7 +6,7 @@
 
 <p align="center">
 <br>
-<img src="http://truechiptilldeath.com/wp-content/uploads/2009/11/inside_controller.jpg" alt="Inside of NES Controller">
+<img src="https://i.imgur.com/jfaX06s.jpg" alt="Inside of NES Controller">
 <br>
 <p align="center"><b>Inside of NES Controller - Notice the Shift Register IC</b></p>
 </p>
@@ -16,7 +16,7 @@
 
 <p align="center">
 <br>
-<img src="https://www.gammon.com.au/images/74HC165_pinouts.png" alt="74HC165">
+<img src="https://i.imgur.com/OHVgVkL.png" alt="74HC165">
 <br>
 <p align="center"><b>75HC165 Shift Register</b></p>
 </p>
@@ -65,7 +65,7 @@
 
 <p align="center">
 <br>
-<img src="http://i.imgur.com/qbU7SEW.png" alt="74HC165 Verilog Model Waveform">
+<img src="https://i.imgur.com/k7kN5mr.png" alt="74HC165 Verilog Model Waveform">
 <br>
 <p align="center"><b>74HC165 Verilog Model Waveform</b></p>
 </p>
@@ -125,7 +125,7 @@
 
 <p align="center">
 <br>
-<img src="http://i.imgur.com/qIZWNXT.png" alt="74HC165 FPGA Waveform">
+<img src="https://i.imgur.com/jfyEAgZ.png" alt="74HC165 FPGA Waveform">
 <br>
 <p align="center"><b>74HC165 FPGA Waveform</b></p>
 </p>
@@ -134,7 +134,7 @@
 
 <p align="center">
 <br>
-<img src="http://i.imgur.com/tmjefYB.jpg" alt="DE0-Nano LEDs Displaying User Inputs">
+<img src="https://i.imgur.com/0pK950W.jpg" alt="DE0-Nano LEDs Displaying User Inputs">
 <br>
 <p align="center"><b>DE0-Nano LEDs Displaying User Inputs</b></p>
 </p>
