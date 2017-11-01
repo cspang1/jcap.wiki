@@ -1,7 +1,7 @@
-<h1>JAMMA</h1>
-<br>
 <p align="center"><img src="https://upload.wikimedia.org/wikipedia/fr/9/9c/JAMMA_Logo.jpg" alt="JAMMA"></p>
-<h2>What is JAMMA?</h2>
+
+<h1>What is JAMMA?</h1>
+
 <p>Before 1985, most arcade cabinets contained components (printed circuit boards (PCBs), control interfaces, video and sound standards, and power supplies) that were either custom-built or disparate in their implementation. This meant that arcade cabinets were categorically non plug-and-play, so swapping out a different game into a cabinet required a sometimes complete reconfiguration of the internals and therefore a necessarily capable and knowledgeable operator. A need for standardization was recognized, and JAMMA was born.</p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 
 <p>JAMMA developed a standard for wiring arcade game PCBs to the peripherals of arcade machines, so that anyone could swap out games within the cabinets with others in a way that required a bare minimum of effort and experience. Game PCBs developed by these companies began soon after, with the few external manufacturers quickly following suit. Such it was that by the 1990s, the majority of arcade games and cabinets were built to JAMMA specifications.</p>
 
-<h2>How does it work?</h2>
+<h1>How does it work?</h1>
 
 <p>JAMMA can be thought of in simplest terms as a specification that defines the various inputs and outputs required by a game PCB to interact with the controls, video, and sound in the arcade cabinet. The standard defines 56 specific inputs and outputs on the PCB, and their location on the connector "harness" that attaches the board to the rest of the machine:</p>
 
