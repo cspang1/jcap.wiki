@@ -1,4 +1,4 @@
-<p align="center"><img src="http://www.hobbytronics.co.uk/image/cache/data/parallax/propeller-p8x32a-q44-500x500.jpg" alt="Propeller 1 Microcontroller"></p>
+<p align="center"><img src="https://i.imgur.com/T7IisOt.jpg" alt="Propeller 1 Microcontroller"></p>
 
 <h1>What is the Propeller 1?</h1>
 
@@ -10,7 +10,7 @@
 
 <p align="center">
 <br>
-<img src="http://demin.ws/blog/english/2012/11/22/personal-mini-computer-on-parallax-propeller/propeller-block-large.jpg" alt="P8X32A" align="center">
+<img src="https://i.imgur.com/VTDVfEg.jpg" alt="P8X32A" align="center">
 <br>
 <p align="center"><b>Propeller 1 Block Diagram<b></p>
 </p>
@@ -19,7 +19,7 @@
 
 <p align="center">
 <br>
-<img src="http://demin.ws/blog/english/2012/11/22/personal-mini-computer-on-parallax-propeller/propeller-block-large.jpg" alt="Round-Robin Hub Access" align="center">
+<img src="https://i.imgur.com/4bU3Xj2.png" alt="Round-Robin Hub Access" align="center">
 <br>
 <p align="center"><b>Round-Robin Hub Access<b></p>
 </p> 
@@ -28,16 +28,16 @@
 
 <p align="center">
 <br>
-<img src="http://demin.ws/blog/english/2012/11/22/personal-mini-computer-on-parallax-propeller/propeller-block-large.jpg" alt="Best/Worst-Case Hub Access Waveforms" align="center">
+<img src="https://i.imgur.com/LMr7NxZ.png" alt="Cog/Hub Memory Access" align="center">
 <br>
-<p align="center"><b>Best/Worst-Case Hub Access Waveforms<b></p>
+<p align="center"><b>Cog/Hub Memory Access<b></p>
 </p>
 
 <p>PASM code is loaded into a cog via the Spin <b>cognew</b> function with an argument pointing to the starting address of the code. With a 32-bit architecture, the memory space is divided into 32-bit <b>long</b>s, 16-bit <b>word</b>s, and 8-bit <b>byte</b>s. Each cog has 2K of RAM: 496 general purpose registers (for storing executable instruction code for example) and 16 special purpose registers (the control registers for the counters, video generator, GPIO pins, and other features). With each instruction being one <b>long</b>, you can load a maximum of 496 instructions into a cog, minus however much cog RAM you declare for variables. This does constrain the size of your code somewhat, but for most applications, almost 500 lines of code is more than sufficient. Additionally, specialized compilers have been developed to create a "large memory model" or LMM on the Propeller 1, allowing single programs to span several cogs seamlessly.</p>
 
 <p align="center">
 <br>
-<img src="http://demin.ws/blog/english/2012/11/22/personal-mini-computer-on-parallax-propeller/propeller-block-large.jpg" alt="Cog Memory Space" align="center">
+<img src="https://i.imgur.com/rloRoqy.png" alt="Cog Memory Space" align="center">
 <br>
 <p align="center"><b>Cog Memory Space<b></p>
 </p>
@@ -46,7 +46,7 @@
 
 <p align="center">
 <br>
-<img src="http://www.parallax.com/propeller/qna/Content/Resources/Images/HardwarePics/MainMem.png" alt="Hub Memory Space" align="center">
+<img src="https://i.imgur.com/E3Ol3tO.png" alt="Hub Memory Space" align="center">
 <br>
 <p align="center"><b>Hub Memory Space<b></p>
 </p>
@@ -55,7 +55,7 @@
 
 <p align="center">
 <br>
-<img src="https://i.stack.imgur.com/MErlN.jpg" alt="Possible Video Circuit" alt="Possible Video Circuit" align="center">
+<img src="https://i.imgur.com/hp5DdsP.jpg" alt="Possible Video Circuit" alt="Possible Video Circuit" align="center">
 <br>
 <p align="center"><b>Possible Video Circuit<b></p>
 </p>
@@ -64,7 +64,7 @@
 
 <p align="center">
 <br>
-<img src="https://www.terasic.com.tw/attachment/archive/593/image/image_60_thumb.jpg" alt="DE0-Nano FPGA Development Board" align="center">
+<img src="https://i.imgur.com/Aw3J7c9.jpg" alt="DE0-Nano FPGA Development Board" align="center">
 <br>
 <p align="center"><b>DE0-Nano FPGA Development Board<b></p>
 </p>
