@@ -1,4 +1,4 @@
-<p align="center"><img src="http://s13.postimg.org/gvpwb1rbb/VGA_signal_format.gif" alt="VGA Waveform"></p>
+<p align="center"><img src="https://i.imgur.com/q1RRXwh.gif" alt="VGA Waveform"></p>
 
 <h1>VGA Video Generation</h1>
 
@@ -56,7 +56,7 @@ Some more detailed information on VGA timing is necessary to produce the signals
 
 <p align="center">
 <br>
-<img src="https://i.imgur.com/9VE5vJf.png?1" alt="Counter A PLL Mode Block Diagram">
+<img src="https://i.imgur.com/grTFG5e.png?1" alt="Counter A PLL Mode Block Diagram">
 <br>
 <p align="center"><b>Counter A PLL Mode Block Diagram</b></p>
 </p>
@@ -186,7 +186,7 @@ It also has fields for TV video signal attributes, which are "don't cares" for V
 
 <p align="center">
 <br>
-<img src="https://i.imgur.com/xuP8NXo.png" alt="The waitvid Instruction">
+<img src="https://i.imgur.com/4mNHEFq.png" alt="The waitvid Instruction">
 <br>
 <p align="center"><b>The waitvid Instruction (Source = Pixel Pattern, Destination = Color Palette)</b></p>
 </p>
@@ -227,5 +227,13 @@ Each 1 or 2-bit pixel in the pixel pattern indexes the color palette, with 0 bei
 <p>Doing this only even takes up 10 pixels of the 16 one could fit in the pixel pattern, and we can display it using a single <b>waitvid</b> instruction. Usually, for 2 and 4-color modes, the <b>clocks per frame</b> is either 32 or 16 times <b>clocks per pixel</b> when displaying active video. Making the ratio smaller results in only a certain number of pixels in the pixel pattern being displayed (such as the 10 in our horizontal sync example with 10 times the number of frame clocks as pixel clocks), and making this ratio larger causes the most significant bit(s) of the pattern to be repeated until the frame size has been reached (do with that information what you will). The act of changing <b>vscl</b> to change how many pixels are displayed or how long they are displayed will be used extensively when implementing game graphics and upscaling (displaying lower resolution graphics at a higher resolution) later on.</p>
 
 <h1>Conclusion</h1>
+
+<p align="center">
+<br>
+<img src="https://i.imgur.com/rfhdCrW.gif" alt="Propeller Video Output">
+<br>
+<p align="center"><b>Propeller Video Output</b></p>
+</p>
+
 <p>The details of generating video on the Propeller are certainly a lot to digest, and the datasheet is an invaluable resource for understanding what's going on under the hood. But with the counter/PLL and generator details out of the way,
  the next step is actually pushing a VGA signal with them frame by frame, line by line, screen by screen.</p>
