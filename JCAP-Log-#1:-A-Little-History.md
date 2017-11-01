@@ -1,12 +1,12 @@
-<h1>A Little History</h1>
-
 <p align="center">
 <br>
-<img src="http://www.onlineeducation.net/videogame_timeline/video-game-timeline.jpg" alt="Video Game Timeline">
+<img src="https://digitalraconteurs.files.wordpress.com/2012/02/history-of-video-games.jpg" alt="PONG">
 </p>
 
 <p>Before diving into a project focused on building a retro arcade cabinet from scratch, a basic knowledge of the storied history of video arcade games is useful.</p>
-<h3>The Pinball Machine</h3>
+
+<h1>The Pinball Machine</h1>
+
 <p>The key word in "video arcade game" is actually not arcade, or game, but <i>video</i>. This is because arcade games themselves predate <i>PONG</i> and its ilk by decades. The first ever, <i>Baffle Ball</i>, was an early incarnation of modern pinball games, and was built all the way back in 1931. Over the next couple of decades, other coin-slot based amusement machines such as jukeboxes and slots started to gain a foothold in American culture. The problem though was the perception of these machine's connection (either implicit or explicit) with gambling.</p>
 
 <p align="center">
@@ -27,7 +27,8 @@
 
 <p>It took the addition of user-control in the form of flippers to start to bring the machines into a better light. The stigma remained, but the innovation signaled the beginning of the transition from games of chance into games of skill. Pinball remained illegal in many areas for years afterwards, and where it wasn't illegal, heavy taxes and regulations limited their use. The pinball machine became a symbol of "rebelling" for youth, spawning cultural tropes such as The Fonz from <i>Happy Days</i>. The controversy surrounding pinball and other coin-operated games largely remained straight through to the 70s. Unfortunately for pinball, however, just as it was finally shaking the stigmas and regaining legalized status, a new force of coin-operated amusement smashed into and permeated American culture like a tidal wave.</p>
 
-<h3>The Computer Game</h3>
+<h1>The Computer Game</h1>
+
 Almost as long as there have been computers, there have been computer games. Tic-tac-toe in 1950 using light bulbs and driven by a room-sized vacuum tube computer. <i>Nim</i> the year after on the Nimrod computer. Checkers a year after that. The first video-based computer game first saw light in short order with <i>OXO</i> in 1952, another tic-tac-toe game, played on a 35x16 dot matrix CRT. The game was actually controlled using a rotary telephone controller! The very first real-time graphics based game (as opposed to the image updating only when the player makes a move) was a game of billiards run on the MIDSAC computer. What interesting to note about these examples is that almost all of them served the primary purpose of showcasing the power of their host system.<p> 
 
 <p align="center">
@@ -55,7 +56,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 <p align="center"><b>Spacewar!<b></p>
 </p>
 
-<h3>A Golden Age</h3>
+<h1>A Golden Age</h1>
 
 <p>In 1971, Bushnell and friend Ted Dabney came to the realization that you didn't necessarily need an entire pre-built computer system for a video game, and in fact one could develop the logic-driving electronics for as little as $100 (70s bucks). With this paradigm in mind they designed and built <i>Computer Space</i>, also inspired by the original <i>Spacewar!</i>. Though the complicated game failed to really catch on with casual players, and sales were ultimately disappointing due to poor marketing, it would serve as the catalyst that would drive Bushnell and Dabney in 1972 to ultimately form the precursor to Atari: Syzygy Engineering. Their goal was to license games to bigger companies in lieu of making them on their own. Upon finding out that the name Syzergy was already taken, and with the revenue generated from <i>Computer Space</i>, Bushnell and Dabney incorporated under the name Atari.</p>
 
@@ -75,7 +76,7 @@ Almost as long as there have been computers, there have been computer games. Tic
 <p align="center"><b>Atari's first game: <i>PONG</i><b></p>
 </p>
 
-<h3>The End of an Era</h3>
+<h1>The End of an Era</h1>
 
 <p>Someone once said that all good things must come to an end, and in historical fashion in 1983, the arcade game and video game industry as a whole discovered it was not immune. What started the great video game crash can best be summed up in one phrase: market oversaturation. There were simply too many arcades, with owners often ordering far more machines than their players could ever play. For every great game released there were a hundred duds on its coattails. The most poignant example of this was the doomed 1982 release of <i>E.T.</i> for the Atari 2600. The game was rushed to completion in order to hit Christmas markets, and as a result was virtually unplayable. Hundreds of thousands of cartridges were eventually dumped in a New Mexico landfill under strict secrecy, ostensibly to cover Atari's shame. The other side of the market coin was the question of game difficulty. Players were pumping their quarters into a game, getting great at it, then dropping it. Even the production of smash hits like <i>Space Invaders</i> were being halted because simply no one wanted them any more. Some game makers attempted to ameliorate the doldrums by simply increasing the difficulty of their games, but this often served to instead turn away large numbers of casual players. Game manufacturers faced a dilemma: in the same way a relatively small number of alcoholics drive the majority of the alcohol industry's profits, the relatively small number of hardcore arcade gamers drove a large proportion of the arcade industry's profits. Make a game too easy, and these individuals would move on quickly from a game. Make it too hard, and you shut out the casual gamers. But while this dichotomy and the market dynamics certainly initiated the crash, it took a specter of decade's past to catalyze the crash.</p>
 
