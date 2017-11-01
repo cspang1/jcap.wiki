@@ -1,4 +1,4 @@
-<p align="center"><img src="https://cdn.instructables.com/FRB/OKYO/FW39KL7C/FRBOKYOFW39KL7C.MEDIUM.jpg" alt="Arcade Monitor"></p>
+<p align="center"><img src="https://i.imgur.com/c0nnXGb.jpg" alt="Arcade Monitor"></p>
 <h1>Video</h1>
 <p>Easily the most complex aspect of JCAP, video output is the interface between the arcade game and user enjoyment. When working with tens of thousand of pixels, with multi-bit color depths, you can quickly reach <b>gigabytes</b> of video data that needs to be generated, stored, and processed (just take a look at the amount of video RAM (VRAM) modern graphics cards have). There are of course myriad methods and tricks to reducing the video data footprint, but before investigating those, the fundamental behavior of video itself must be understood.</p>
 
@@ -8,7 +8,7 @@
 
 <p align="center">
 <br>
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/IBM_Color_Graphics_Adapter.jpg/1200px-IBM_Color_Graphics_Adapter.jpg" alt="CGA Board">
+<img src="https://i.imgur.com/1PAw9dK.jpg" alt="CGA Board">
 <br>
 <p align="center"><b>CGA Display Board<b></p>
 </p>
@@ -17,7 +17,7 @@
 
 <p align="center">
 <br>
-<img src="http://www.welovedosgames.net/images/images/prince_cga.png" alt="CGA Prince of Persia Game Screen">
+<img src="https://i.imgur.com/H60Nh1p.png" alt="CGA Prince of Persia Game Screen">
 <br>
 <p align="center"><b>CGA Prince of Persia Game Screen<b></p>
 </p>
@@ -28,7 +28,7 @@
 
 <p align="center">
 <br>
-<img src="http://www.welovedosgames.net/images/images/prince_ega.png" alt="EGA Prince of Persia Game Screen">
+<img src="https://i.imgur.com/jCdNL9j.png" alt="EGA Prince of Persia Game Screen">
 <br>
 <p align="center"><b>EGA Prince of Persia Game Screen<b></p>
 </p>
@@ -39,7 +39,7 @@
 
 <p align="center">
 <br>
-<img src="http://g01.a.alicdn.com/kf/UT8cCyAXh0bXXagOFbXE/112604074/UT8cCyAXh0bXXagOFbXE.jpg" alt="CGA DE-9 Connector">
+<img src="https://i.imgur.com/qIdkj4t.jpg" alt="CGA DE-9 Connector">
 <br>
 <p align="center"><b>CGA DE-9 Connector</b></p>
 </p>
@@ -51,7 +51,7 @@
 
 <p align="center">
 <br>
-<img src="http://img.tfd.com/cde/INTERLAC.GIF" alt="Progressive vs. Interlaced">
+<img src="https://i.imgur.com/WrojceD.gif" alt="Progressive vs. Interlaced">
 <br>
 <p align="center"><b>Progressive vs. Interlaced Scanning</b></p>
 </p>
@@ -60,7 +60,7 @@
 
 <p align="center">
 <br>
-<img src="https://www.maximintegrated.com/en/images/appnotes/3578/3578Fig05.gif" alt="Blanking">
+<img src="https://i.imgur.com/tmDh03p.gif" alt="Blanking">
 <br>
 <p align="center"><b>Screen Blanking</b></p>
 </p>
@@ -69,7 +69,7 @@
 
 <p align="center">
 <br>
-<img src="http://nathandumont.com/files/images/vga_regions_1.png" alt="Anatomy of Screen">
+<img src="https://i.imgur.com/k6W4ZHR.png" alt="Anatomy of Screen">
 <br>
 <p align="center"><b>Anatomy of Screen with Syncs and Porches</b></p>
 </p>
@@ -88,9 +88,9 @@
 
 <p align="center">
 <br>
-<img src="http://www.davesarcade.com/images/monitors/vga/6.jpg" alt="JAMMA board outputting VGA video">
+<img src="https://i.imgur.com/BEUjchh.jpg" alt="JAMMA Board with VGA Output Ports (right)">
 <br>
-<p align="center"><b>JAMMA Board Outputting VGA Video</b></p>
+<p align="center"><b>JAMMA Board with VGA Output Ports (right)</b></p>
 </p>
 
 <p><b>VGA</b> (<b>V</b>ideo<b>G</b>raphics <b>A</b>rray), proceeded EGA and up until quite recently was the defacto standard for <b>high resolution</b> video (now replaced for the most part by standards such as DVI, HDMI, DisplayPort, and others). It features a ~31 kHz horizontal sync rate, meaning it can display double the vertical resolution of CGA. A typical VGA system can produce displays with any combination of:</p>
@@ -116,7 +116,7 @@ And that's about all that's applicably unique to VGA. It provides a nice range o
 
 <p align="center">
 <br>
-<img src="https://pbs.twimg.com/media/B0BX6n1CUAARP_S.jpg:large" alt="Various Video Formats">
+<img src="https://i.imgur.com/rqGca0K.jpg" alt="Various Video Formats">
 <br>
 <p align="center"><b>Various Video Formats</b></p>
 </p>
