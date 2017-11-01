@@ -1,4 +1,4 @@
-<p align="center"><img src="https://upload.wikimedia.org/wikipedia/fr/9/9c/JAMMA_Logo.jpg" alt="JAMMA"></p>
+<p align="center"><img src="https://i.imgur.com/FStckCD.jpg" alt="JAMMA"></p>
 
 <h1>What is JAMMA?</h1>
 
@@ -6,7 +6,7 @@
 
 <p align="center">
 <br>
-<img src="http://www.crazykong.com/pcbs/P%20-%20S/Pong.pcb.jpg" alt="PONG PCB">
+<img src="https://i.imgur.com/EJQUYEW.jpg" alt="PONG PCB">
 <br>
 <p align="center"><b>Original PONG PCB (pre-JAMMA)<b></p>
 </p>
@@ -20,7 +20,7 @@
 <p>JAMMA can be thought of in simplest terms as a specification that defines the various inputs and outputs required by a game PCB to interact with the controls, video, and sound in the arcade cabinet. The standard defines 56 specific inputs and outputs on the PCB, and their location on the connector "harness" that attaches the board to the rest of the machine:</p>
 
 <p align="center">
-<img src="http://www.coinplaysa.com/images/Gamma.jpg" alt="JAMMA Pinout">
+<img src="https://i.imgur.com/eoTTmmk.jpg" alt="JAMMA Pinout">
 <br>
 <p align="center"><b>JAMMA Pinout Diagram<b></p>
 </p>
@@ -28,7 +28,7 @@
 <p>The smaller section of the connector represents the pins required for power to the board (from the arcade power supply) in the form of several +5 volt pins (used for the integrated circuits (ICs) such as memory, as well as the microcontroller controlling the game), +12 volt pins (used on some boards for sound amplification), and -5 volt pins (used on a few boards for audio as well, to power operational amplifiers).</p>
 
 <p align="center">
-<img src="https://paradisearcadeshop.com/2410-thickbox_default/arcade-jamma-wiring-harness.jpg" alt="JAMMA Harness">
+<img src="https://i.imgur.com/FT458Pm.jpg" alt="JAMMA Harness">
 <br>
 <p align="center"><b>JAMMA Harness<b></p>
 </p>
@@ -36,7 +36,7 @@
 <p>The larger section of the connector is where the party is. The coin counter pins provide a means for a mechanical counter to be incremented within the machine (for the benefit of the machine owner/operator). The lock out coil pins control the lock outs which are features in many coin mechanisms, which prevent redirect inserted coins to the coin return when activated. The speaker (-) and (+) pins are the outputs for sound, and output a mono-channel signal. The video red, green, blue, and sync pins represent the outputs for a basic 15kHz analog video signal analogous to the IBM Color Graphics Adapter format (CGA) but without the color limitations. The tilt pin is used for a tilt sensor, to let the cabinet know when the player is getting a bit too handsy. The test pin attaches to a button used to virtually insert a coin (without incrementing the counter). The service pin is connected to a button which in most systems brings up the contents of the read only memory (ROM). The coin switch pins attach to the actual detector in the coin mechanism to increment the number of credits. The remainder of the pins attach to the human interface components of the board such as the joystick and buttons.</p>
 
 <p align="center">
-<img src="http://ci-cdn.23bits.com/_s/7/14/si-130909143003-960.jpg" alt="Original Simpsons JAMMA PCB">
+<img src="https://i.imgur.com/kxmKYOU.jpg" alt="Original Simpsons JAMMA PCB">
 <br>
 <p align="center"><b>Original "The Simpsons" JAMMA PCB<b></p>
 </p> 
