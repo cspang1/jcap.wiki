@@ -37,7 +37,7 @@
 
 <p align="center">
 <br>
-<img src="https://i.imgur.com/rloRoqy.png?1" alt="Cog Memory Space" align="center">
+<img src="https://i.imgur.com/cOoMUjD.png?1" alt="Cog Memory Space" align="center">
 <br>
 <p align="center"><b>Cog Memory Space<b></p>
 </p>
