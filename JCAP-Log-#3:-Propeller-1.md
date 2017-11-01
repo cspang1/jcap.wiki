@@ -19,7 +19,7 @@
 
 <p align="center">
 <br>
-<img src="http://demin.ws/blog/english/2012/11/22/personal-mini-computer-on-parallax-propeller/propeller-block-large.jpg" alt="P8X32A" align="center">
+<img src="http://demin.ws/blog/english/2012/11/22/personal-mini-computer-on-parallax-propeller/propeller-block-large.jpg" alt="Round-Robin Hub Access" align="center">
 <br>
 <p align="center"><b>Round-Robin Hub Access<b></p>
 </p> 
@@ -28,7 +28,7 @@
 
 <p align="center">
 <br>
-<img src="http://demin.ws/blog/english/2012/11/22/personal-mini-computer-on-parallax-propeller/propeller-block-large.jpg" alt="P8X32A" align="center">
+<img src="http://demin.ws/blog/english/2012/11/22/personal-mini-computer-on-parallax-propeller/propeller-block-large.jpg" alt="Best/Worst-Case Hub Access Waveforms" align="center">
 <br>
 <p align="center"><b>Best/Worst-Case Hub Access Waveforms<b></p>
 </p>
@@ -37,18 +37,26 @@
 
 <p align="center">
 <br>
-<img src="http://demin.ws/blog/english/2012/11/22/personal-mini-computer-on-parallax-propeller/propeller-block-large.jpg" alt="P8X32A" align="center">
+<img src="http://demin.ws/blog/english/2012/11/22/personal-mini-computer-on-parallax-propeller/propeller-block-large.jpg" alt="Cog Memory Space" align="center">
 <br>
 <p align="center"><b>Cog Memory Space<b></p>
 </p>
 
-<p>The hub has 64K of memory, divided into 32K of RAM and 32K of ROM. </p>
+<p>The hub has 64K of memory, divided into 32K of RAM and 32K of ROM. The ROM contains the boot loader and interpreter,
+ several tables useful for performing mathematical functions, and an extensive character set useful for displaying basic text and symbols on the screen. The hub RAM contains the code to be loaded into the cogs, as well as any memory to be accessed from and shared by the cogs. So if you filled all of the cogs to the brim with unique sets of instructions and/or variables, you would consume <b>8x2=16K</b> of hub RAM leaving the other 16K for shared memory.</p>
+
+<p align="center">
+<br>
+<img src="http://www.parallax.com/propeller/qna/Content/Resources/Images/HardwarePics/MainMem.png" alt="Hub Memory Space" align="center">
+<br>
+<p align="center"><b>Hub Memory Space<b></p>
+</p>
 
 <p>The most significant benefit and primary reason for using the Propeller as the backbone for JCAP is its implementation of video generation hardware within each Cog. This reduces development time, and introduces a level of security and confidence in the hardware concerning the ablity to generate a VGA and/or composite TV video signal:</p>
 
 <p align="center">
 <br>
-<img src="https://i.stack.imgur.com/MErlN.jpg" align="center">
+<img src="https://i.stack.imgur.com/MErlN.jpg" alt="Video Generator Output Schematic" align="center">
 <br>
 <p align="center"><b>Video Generator Output Schematic<b></p>
 </p>
