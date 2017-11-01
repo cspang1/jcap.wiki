@@ -36,7 +36,7 @@ Some more detailed information on VGA timing is necessary to produce the signals
     </tr>
 </table>
 
-<p>The most piece of important to take away from this table is the pixel clock frequency. This value tells us exactly the rate at which the bits have to be banged out of the microcontroller. Once this pixel rate has been established, the timings for the active video, sync pulses, and all the porches in-between can be generated. But how?</p>
+<p>The pixel clock frequency tells us exactly the rate at which the bits have to be banged out of the microcontroller. Once this pixel rate has been established, the timings for the active video, sync pulses, and all the porches in-between can be generated. But how?</p>
 
 <h2>The Propeller Video Generator</h3>
 
