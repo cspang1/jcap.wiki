@@ -1,12 +1,10 @@
-<h1>Video Part 1</h1>
-<br>
 <p align="center"><img src="https://cdn.instructables.com/FRB/OKYO/FW39KL7C/FRBOKYOFW39KL7C.MEDIUM.jpg" alt="Arcade Monitor"></p>
-<h2>Video</h2>
+<h1>Video</h1>
 <p>Easily the most complex aspect of JCAP, video output is the interface between the arcade game and user enjoyment. When working with tens of thousand of pixels, with multi-bit color depths, you can quickly reach <b>gigabytes</b> of video data that needs to be generated, stored, and processed (just take a look at the amount of video RAM (VRAM) modern graphics cards have). There are of course myriad methods and tricks to reducing the video data footprint, but before investigating those, the fundamental behavior of video itself must be understood.</p>
 
 <p>As described in the previous log, JAMMA boards output video to the harness via a component video <b>RGBS</b> (<b>R</b>ed, <b>G</b>reen, <b>B</b>lue, and Composite <b>S</b>ync). This output has been often mislabeled as "CGA" or even "EGA", however there are very important differences. To understand why the confusion exists, a brief history lesson is necessary.</p>
 
-<h3>CGA/EGA</h3>
+<h2>CGA/EGA</h2>
 
 <p align="center">
 <br>
@@ -35,7 +33,7 @@
 <p align="center"><b>EGA Prince of Persia Game Screen<b></p>
 </p>
 
-<h3>Video Signal Characteristics</h3>
+<h2>Video Signal Characteristics</h2>
 
 <p>CGA adapters use a DE-9 connector with red, green, blue, horizontal sync, and vertical sync signals. The only difference between it and RGBS is the fact that the two sync signals are simply combined into a composite sync for RGBS. The horizontal frequency (the rate at which each line is drawn on the screen) is ~15 kHz, and the vertical frequency (the rate at which an entire screen is drawn) is 60 Hz. Incidentally, JAMMA also outputs a 15 kHz x 60 Hz RGBS signal. The similarities between the signals and timings are the sources of confusion between RGBS and CGA, however the similarities end there.</p>
 
@@ -48,7 +46,7 @@
 
 <p>RGBS is an analogue signal, as opposed to CGA's digital. Discrete voltages between 0 V and .7 V are outputted to each of the RGBS color pins via a digital-to-analog circuit (DAC, which converts binary numbers to analog voltage equivalents) to represent different intensities of each color. Combined, these signals represent RGB colors with a color resolution representative of the bits applied to each color's DAC (for example, classic 8-bit graphics were in the form of <b>RRRGGGBB</b>, so 3 bits for red and green and 2 for blue for a total of 8 bits per pixel). Additionally, the color limitations of 2 bits per pixel (bpp) and 16-bit color palettes do not apply to RGBS. These limitations were symptoms of the adapter's hardware. When talking about RGBS vs. CGA, you're talking about a signal protocol vs. a physical adapter respectively. The only limits to the color resolution via RGBS is what your driving hardware is able to produce.</p>
 
-<h3>Resolutions</h3>
+<h2>Resolutions</h2>
 <p>When it comes to standard arcade game resolutions from the 80s, the horizontal and vertical sync rates come into play. Practically, the maximum vertical resolution you can achieve without interlacing (drawing every other line and switching each vertical sync) is <b>15.75 kHz / 60 Hz = 262 lines</b>. WITH interlacing, this can be increased to <b>262 lines * 2 = 524 lines</b>. Unfortunately, this doesn't mean that you can visibly see 262 or 524 lines of image on your monitor. When it comes to monitors rendering images, there is a concept called <b>blanking</b> to take into account.</p>
 
 <p align="center">
@@ -86,7 +84,7 @@
 
 <p>Based on this information it would appear that the vast majority of 15 kHz arcade monitors in the days of JAMMA required at least between 22 and 38 lines worth of blanking to be able to re-position the electron gun at the top of the screen, and most JAMMA games therefore were designed to be compatible with these monitors.</p>
 
-<h3>VGA</h3>
+<h2>VGA</h2>
 
 <p align="center">
 <br>
@@ -107,7 +105,7 @@ with<br>
 
 And that's about all that's applicably unique to VGA. It provides a nice range of resolutions at different refresh rates, and more importantly, is extremely easy these days to find supported in a monitor.
 
-<h3>Etc.</h3>
+<h2>Etc.</h2>
 <p>A couple final notes:</p>
 
 <p>1. Many early games only displayed monochrome graphics, meaning a pixel was only either on or off, one color or the other (usually black and white). This was again a symptom of memory limitations. Today this mode can be taken advantage of to display at larger resolutions than with color graphics, when detail is more important than aesthetics.</p>
