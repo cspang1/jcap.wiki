@@ -188,7 +188,7 @@ It also has fields for TV video signal attributes, which are "don't cares" for V
 <br>
 <img src="https://i.imgur.com/xuP8NXo.png" alt="The waitvid Instruction">
 <br>
-<p align="center"><b>The waitvid Instruction (Source = Pixel Patter, Destination = Color Palette)</b></p>
+<p align="center"><b>The waitvid Instruction (Source = Pixel Pattern, Destination = Color Palette)</b></p>
 </p>
 
 Each 1 or 2-bit pixel in the pixel pattern indexes the color palette, with 0 being the lowest byte. For example, given a color palette containing <b>red_green_blue_black</b>, a 2-bit pixel of <b>01</b> in the pixel pattern would reference blue in 4-color mode. In 2-color mode, the red and green color bytes wouldn't be accessible (1-bit pixels can only be 1 or 0; blue or black in our example). The <b>waitvid</b> instruction sends the color palette and pixel pattern to the Video Generator which takes each 1 or 2-bit pixel in the pixel pattern starting with the LSB, determines which color it references in the color palette, and outputs that color on the GPIO pins. This means you could change what colors are printed to the screen by changing the color palette, or change which pixels are printed to the screen by changing the pixel pattern. You can use a color palette for sync signals as well in order to generate the off-screen areas of video. So how does the <b>vscl</b> register fit in?</p>
