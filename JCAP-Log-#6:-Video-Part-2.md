@@ -97,7 +97,18 @@ We can see how the min and max output ranges of the PLL are calculated from this
     </tr>
 </table>
 
-<p>The multiplication by 16 acts as the main clock rate "amplifier", and the various divisions give the user finer control over the final PLL output.</p>
+<p>The multiplication by 16 acts as the main clock rate "amplifier", and the various divisions give the user finer control over the final PLL output. For our 640x480 @ 60 Hz VGA signal, the two most important numbers needed to this system are the input frequency and the target output frequency:</p>
+<table>
+<caption>Key Frequencies</caption>
+    <tr>
+       <th>Base Input Clock Frequency</th>
+          <td>80 MHz</td>
+    </tr>
+    <tr>
+       <th>Target Output Pixel Clock Frequency</th>
+         <td>25.175 MHz</td>
+    </tr>
+</table></p>
 
 <p>At this point we have all the information we need to configure the Counter A module to convert our 80 MHz base clock signal into our 25.175 MHz pixel clock signal to be used by the video generator. We simply need to determine what value to put into <b>frqa</b> and what divider to use for the PLL. Based on the min and max PLL inputs and possible dividers, choosing the right divider is a simple matter of calculating the min and max possible PLL outputs with each and finding the one our target PLL output falls into:</p>
 
