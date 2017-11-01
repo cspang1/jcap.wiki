@@ -1,4 +1,3 @@
-<br>
 <p align="center"><img src="http://www.hobbytronics.co.uk/image/cache/data/parallax/propeller-p8x32a-q44-500x500.jpg" alt="Propeller 1 Microcontroller"></p>
 
 <h1>What is the Propeller 1?</h1>
@@ -20,7 +19,7 @@
 <br>
 <img src="https://i.stack.imgur.com/MErlN.jpg" align="center">
 <br>
-<p align="center"><bP8X32A Video Schematic<b></p>
+<p align="center"><b>P8X32A Video Schematic<b></p>
 </p>
 
 <p>Additionally, several other projects using the Propeller as a foundation for a video game system (such as the <a href="https://www.parallax.com/sites/default/files/downloads/32360-Hydra-Game-Dev-Manual-v1.0.1.pdf">HYDRA Game Development Kit</a>) have proven the microcontroller's abilities and make it a perfect fit for this project.</p>
