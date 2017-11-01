@@ -43,7 +43,7 @@
 </p>
 
 <p>The hub has 64K of memory, divided into 32K of RAM and 32K of ROM. The ROM contains the boot loader and interpreter,
- several tables useful for performing mathematical functions, and an extensive character set useful for displaying basic text and symbols on the screen. The hub RAM contains the code to be loaded into the cogs, as well as any memory to be accessed from and shared by the cogs. So if you filled all of the cogs to the brim with unique sets of instructions and/or variables, you would consume <b>8x2=16K</b> of hub RAM leaving the other 16K for shared memory.</p>
+ several tables useful for performing mathematical functions, and an extensive character set useful for displaying basic text and symbols on the screen. The hub RAM contains the code to be loaded into the cogs, as well as any memory to be accessed from and shared by the cogs. So if you filled all of the cogs to the brim with unique sets of instructions and/or variables, you would consume <b>8 cogs x 2K = 16K</b> of hub RAM leaving the other 16K for shared memory.</p>
 
 <p align="center">
 <br>
