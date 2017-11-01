@@ -1,8 +1,6 @@
-<h1>Video Part 2</h1>
-<br>
 <p align="center"><img src="http://s13.postimg.org/gvpwb1rbb/VGA_signal_format.gif" alt="VGA Waveform"></p>
 
-<h2>VGA Video Generation</h2>
+<h1>VGA Video Generation</h1>
 
 <p>The first video mode to be developed is VGA, due to the wide availability and accessibility of VGA monitors for testing and verification. The question has arisen as to why I don't just re-purpose or reuse existing video drivers, and the answer is two-fold:
 <ul>
@@ -12,7 +10,7 @@
 Some more detailed information on VGA timing is necessary to produce the signals programatically.
 </p>
 
-<h3>VGA Timings</h3>
+<h2>VGA Timings</h2>
 
 <p>Probably the most vanilla and straight-forward video mode to generate is the standard 640x480 @ 60 Hz. Down the road, more esoteric resolutions such as the classic 224x288 can be extrapolated from this "baseline":</p>
 
@@ -38,23 +36,21 @@ Some more detailed information on VGA timing is necessary to produce the signals
 
 <p>The pixel clock frequency tells us exactly the rate at which the bits have to be banged out of the microcontroller. Once this pixel rate has been established, the timings for the active video, sync pulses, and all the porches in-between can be generated. But how?</p>
 
-<h2>The Propeller Video Generator</h3>
+<h1>The Propeller Video Generator</h1>
 
-<h3>Why is it necessary?</h2>
+<h2>Why is it necessary?</h2>
 
 <p>Let's assume an unpleasant scenario where we have to manually toggle the various VGA outputs, pin-by-pin. Toggle for Hsync, toggle for VSync, toggle to change between all 64 possible 6-bit RGB color combinations (right now we're working with an 8-bit VGA signal from the Propeller, meaning 6 bits for color in the form of RRGGBB and 2 sync signals for HSync and VSync giving RRGGBBHV)... doesn't sound appealing. As a matter of fact, for most practical cases it's not even possible! Consider the absolute <i>maximum</i> rate at which you can even toggle a pin using the <b>mov</b> instruction: 1 second/(CLK_FREQ/CLK_PER_INSTR/2). For an 80 MHz clock, and at 4 clock cycles per instruction, this would mean the smallest period of a pulse would be 100 ns. That's 10 MHz at BEST; not even half the bandwidth we need to generate our 25.175 MHz VGA signal.</p>
 
-<h3>What does it do?</h2>
+<h2>What does it do?</h2>
 
 <p>The Video Generator remedies this shortfall by using a phase-locked loop (PLL) in combination with a counter module to output data at a rate greater than the base clock speed limited by instruction time (toggles are done in hardware, without the constraints of <i>n</i> clock-cycle instruction execution time). The base clock provides the input for the Counter A module, which is configured to use a PLL in combination with a specific frequency to increment (and therefore cause the LSB to toggle each time, creating a clock signal) at a rate between 500 kHz and 128 MHz. This new clock signal is then used by the Video Generator module to generate video data. 
 
-<h3>How does it do it?</h3>
+<h2>How does it do it?</h2>
 
 <p>Both Counter A (and by extension its PLL) and the Video Generator have control registers which they use to define their behavior. There are several fields within these registers, however most are extremely straightforward and can be understood easily from the Propeller documentation. Only the more complex aspects of setting up the counter and generator are described here.</p>
 
-<h4>Counter A and the PLL</h4>
-
-***
+<h3>Counter A and the PLL</h3>
 
 <p>The first thing to configure is the PLL mode of Counter A. The PLL mode works by adding a user-defined frequency in the <b>frqa</b> register to the current value in a 32-bit accumulation register, <b>phsa</b> (such that <b>phsa = phsa + frqa</b>). The MSB of this register is used as the input for the PLL itself, so the rate at which the PLL input is toggled (aka the rate that the MSB of <b>phsa</b> is toggled) is dependent upon the size of the value in <b>frqa</b> (higher values will result in a faster-toggling PLL input, and vice-versa), and the <b>phsa</b> register rolls back to zero on overflow.</p>
 
@@ -83,7 +79,7 @@ Some more detailed information on VGA timing is necessary to produce the signals
     </tr>
 </table>
 
-We can see how the min and max output ranges of the PLL are calculated from this schema:
+<p>We can see how the min and max output ranges of the PLL are calculated from this schema:</p>
 
 <table>
 <caption>PLL Output Range</caption>
@@ -173,9 +169,7 @@ We can see how the min and max output ranges of the PLL are calculated from this
 
 <p>Therefore, by starting the Counter A module in PLL mode via the <b>ctra</b> control register, and setting the <b>frqa</b> register to <b>337,893,130</b>, our Counter A module will run with an output of 25.175 MHz for use by the Video Generator. It may seem like an excessive number of indirect steps to get from A to B here, but it's a powerful paradigm that allows for precision. </p>
 
-<h4>The Video Generator</h4>
-
-***
+<h3>The Video Generator</h3>
 
 <p>With the Counter A module properly set-up, configuration of the Video Generator can be performed. Two registers are necessary for producing a VGA signal with the generator: <b>vcfg</b> (the video generator control register) and <b>vscl</b> (the video scale register). The control register serves the same purpose for the generator as <b>ctra</b> does for the counter; setting it up in the correct mode for our uses. In the case of the generator control register, this means: 
 
@@ -232,6 +226,6 @@ Each 1 or 2-bit pixel in the pixel pattern indexes the color palette, with 0 bei
 
 <p>Doing this only even takes up 10 pixels of the 16 one could fit in the pixel pattern, and we can display it using a single <b>waitvid</b> instruction. Usually, for 2 and 4-color modes, the <b>clocks per frame</b> is either 32 or 16 times <b>clocks per pixel</b> when displaying active video. Making the ratio smaller results in only a certain number of pixels in the pixel pattern being displayed (such as the 10 in our horizontal sync example with 10 times the number of frame clocks as pixel clocks), and making this ratio larger causes the most significant bit(s) of the pattern to be repeated until the frame size has been reached (do with that information what you will). The act of changing <b>vscl</b> to change how many pixels are displayed or how long they are displayed will be used extensively when implementing game graphics and upscaling (displaying lower resolution graphics at a higher resolution) later on.</p>
 
-<h2>Conclusion</h2>
+<h1>Conclusion</h1>
 <p>The details of generating video on the Propeller are certainly a lot to digest, and the datasheet is an invaluable resource for understanding what's going on under the hood. But with the counter/PLL and generator details out of the way,
  the next step is actually pushing a VGA signal with them frame by frame, line by line, screen by screen.</p>
