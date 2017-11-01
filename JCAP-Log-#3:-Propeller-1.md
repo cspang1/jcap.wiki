@@ -42,8 +42,7 @@
 <p align="center"><b>Cog Memory Space<b></p>
 </p>
 
-<p>The hub has 64K of memory, divided into 32K of RAM and 32K of ROM. The ROM contains the boot loader and interpreter,
- several tables useful for performing mathematical functions, and an extensive character set useful for displaying basic text and symbols on the screen. The hub RAM contains the code to be loaded into the cogs, as well as any memory to be accessed from and shared by the cogs. So if you filled all of the cogs to the brim with unique sets of instructions and/or variables, you would consume <b>8 cogs x 2K = 16K</b> of hub RAM leaving the other 16K for shared memory.</p>
+<p>The hub has 64K of memory, divided into 32K of RAM and 32K of ROM. The ROM contains the boot loader and interpreter, several tables useful for performing mathematical functions, and an extensive character set useful for displaying basic text and symbols on the screen. The hub RAM contains the code to be loaded into the cogs, as well as any memory to be accessed from and shared by the cogs. So if you filled all of the cogs to the brim with unique sets of instructions and/or variables, you would consume <b>8 cogs x 2K = 16K</b> of hub RAM leaving the other 16K for shared memory.</p>
 
 <p align="center">
 <br>
@@ -52,13 +51,17 @@
 <p align="center"><b>Hub Memory Space<b></p>
 </p>
 
-<p>The most significant benefit and primary reason for using the Propeller as the backbone for JCAP is its implementation of video generation hardware within each Cog. This reduces development time, and introduces a level of security and confidence in the hardware concerning the ablity to generate a VGA and/or composite TV video signal:</p>
+<p>The most significant element of the P8X32A for the purposes of JCAP is its implementation of video generation hardware within each cog. The video generators are actually serializing circuits, which take data and spit it out at a configurable rate much faster than the GPIO pins on the Propeller could be manually controlled with instructions. They work in tandem with the counter modules also present on each cog to create not just video but also other high-entropy signals such as radio and sound. Using a video generator allows focus to be placed on simply generating outputs instead which reduces development time, and introduces a level of security and confidence in the hardware concerning the ablity to generate a video and other signals necessary for JCAP.</p>
 
 <p align="center">
 <br>
-<img src="https://i.stack.imgur.com/MErlN.jpg" alt="Video Generator Output Schematic" align="center">
+<img src="https://i.stack.imgur.com/MErlN.jpg" alt="Possible Video Circuit" align="center">
 <br>
-<p align="center"><b>Video Generator Output Schematic<b></p>
+<p align="center"><b>Possible Video Circuit<b></p>
 </p>
+
+<h1>Conclusion</h1>
+
+<p>With its respectable amount of internal memory, multi-core architecture, low cost, simulatability, and most importantly, built-in video generation hardware, the Propeller 1 is a virtually ideal microcontroller to serve as the foundation for the project. </p>
 
 <p>In order to develop the drivers for the low-level subsystems such as video, sound, and input, the Propeller's RISC assembly language PASM will be used as finer and more deterministic control is needed over the microcontroller. The game logic itself will be developed with C (Spin is also an option, however C is a more ubiquitously known language). The game logic will be connected to the PASM subsystems via simple Spin connective tissue which for the most part simply instantiates variables and loads PASM routines into the Cogs. This paradigm may be refactored to eliminate the need for Spin entirely down the road, however that's a bridge to cross when we get there, and optimization should never precede functionality.</p>
