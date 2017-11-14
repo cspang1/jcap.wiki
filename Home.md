@@ -46,3 +46,4 @@ in such a way that a user has everything they need to implement their own arcade
 <p>The following individuals have contributed to JCAP:</p>
 
 * Connor Spangler (cspang1): cspang1@vt.edu
+* Marko Lukat (konimaru)
