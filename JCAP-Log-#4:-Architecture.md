@@ -1,4 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/T7IisOt.jpg" alt="Propeller 1 Microcontroller"></p>
+<p align="center"><img src="https://i.imgur.com/QzIsbxw.jpg" alt="JCAP Architecture"></p>
 
 <h1>What is the Propeller 1?</h1>
 
