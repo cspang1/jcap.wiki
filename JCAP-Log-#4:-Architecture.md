@@ -16,22 +16,6 @@
 <p align="center"><b>JCAP High-level Block Diagram<b></p>
 </p>
 
-<p>Applying this design paradigm to the JAMMA standard gives us more specific attributes for each of the sub-systems.</p>
+<h1>Low-level Design</h1>
 
-<h2>Input System</h2>
-
-<p>The most straight-forward element of the design, the input system will have to be able to interface with:</p>
-
-* 16 user inputs 
-* Tilt switch
-* Service switch
-* Test switch
-* 2 coin switches
-* 2 coin counters (outputs)
-* 2 coin lockout coils (outputs)
-
-<p>With a total of 30 I/O values, the entire I/O bus fits nicely within a 32-bit Propeller <b>long</b>. These values will have to be either polled and stored into hub RAM (for the inputs) or manipulated and outputted from hub RAM (for the outputs).</p>
-
-<h2>Video System</h2>
-
-<p>The JAMMA standard outputs analog RGB video at 15 kHz (similar to the CGA video signal, but without the same color restrictions). </p>
+<p>Applying this design paradigm to the JAMMA standard gives us more specific low-level attributes for each of the sub-systems: the input system will need to be able to interface with 16 user inputs and others, the video system will have to output an RGBS signal, the sound system will need to support mono audio, etc. However, the specifics of the low-level architecture of JCAP are not immediately obvious without an analysis of the target requirement for the system. What video resolution(s) are we aiming to support</p>
