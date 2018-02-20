@@ -31,3 +31,7 @@
 * 2 coin lockout coils (outputs)
 
 <p>With a total of 30 I/O values, the entire I/O bus fits nicely within a 32-bit Propeller <b>long</b>. These values will have to be either polled and stored into hub RAM (for the inputs) or manipulated and outputted from hub RAM (for the outputs).</p>
+
+<h2>Video System</h2>
+
+<p>The JAMMA standard outputs analog RGB video at 15 kHz (similar to the CGA video signal, but without the same color restrictions). </p>
