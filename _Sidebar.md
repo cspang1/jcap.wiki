@@ -6,4 +6,4 @@
   * [JCAP Log #5: Input](../wiki/JCAP-Log-%235:-Input)
   * [JCAP Log #6: Video Part 1](../wiki/JCAP-Log-%236:-Video-Part-1)
   * [JCAP Log #7: Video Part 2](../wiki/JCAP-Log-%237:-Video-Part-2)
-  * [JCAP Log #8: Graphics Part 1](../wiki/JCAP-Log-%238:-Graphics-Part-1)
+  * [JCAP Log #8: Video Part 3](../wiki/JCAP-Log-%238:-Video-Part-3)
