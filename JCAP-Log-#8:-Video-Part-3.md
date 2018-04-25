@@ -1,4 +1,4 @@
-<p align="center"><img src="https://i.imgur.com/QzIsbxw.jpg" alt="JCAP Architecture"></p>
+<p align="center"><img src="https://i.imgur.com/mK8t9WK.jpg" alt="CPU-PPU NES Graphics System"></p>
 
 <h1>High-level Design</h1>
 
