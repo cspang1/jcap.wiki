@@ -58,3 +58,5 @@
 <br>
 <p align="center"><b>Tile Color Palette Map Example (using 4 instead of 16 colors per palette)<b></p>
 </p>
+
+<p>That's a lot of indirection, somewhat convoluted, and requires a lot of processing in real time. But the amount of memory we save is more than worth the effort. Assuming we need all 256 color palettes (extremely unlikely), all 256 tile palettes (very unlikely), and a single tile map, we would only be consuming less than 15 kB of memory! </p>
