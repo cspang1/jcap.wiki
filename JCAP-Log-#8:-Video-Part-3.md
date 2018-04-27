@@ -2,7 +2,7 @@
 
 <h1>Graphics Representation</h1>
 
-<p>Knowing how to vomit pixels to a screen is only one side of the video generation coin. Equally important is how that data gets on the wire in the first place.</p>
+<p>Knowing how to vomit pixels to a screen is only one side of the video generation coin. Equally important is how that data gets on the wire in the first place. At a glance it wouldn't appear to be a problem at all: you have pixel data, so just iterate through it and push it to the video generator, refreshing every 1/60th of a second. Right? Let's find out.</p>
 
 <h2>Bitmapping</h2>
 
@@ -17,7 +17,7 @@
 
 <p>Just generate the bitmap between frames, then spit it out; easy to store, easy to index, easy to output. Decision made! Now let's just set aside some RAM to store it! So: (640 x 480 pixels) x 1 byte per pixel = <b>307,200 bytes</b>, or <b>300 kB</b>! That's 1000% the size of our available hub RAM, which also has to contain game and system code as well as all the other graphics resources! The only workaround would be attaching some external SRAM, which would have to be a slow serial connection due to the requisite address and data pins and would greatly increase physical complexity and unit cost of the final board, among other drawbacks and constraints. This precludes the use of pure bitmapping to manage our graphics.</p>
 
-<h2>Tiles n' Sprites</h2>
+<h2>Tile Mapping</h2>
 
 <p>Fortunately, the solution to this problem goes back to the first arcade games in the mid 1970s. The basic concept is that a lot of the graphics in early 2D arcade and console games were repetitive; platforms and other environment features were built from the same smaller elements to generate more complex structures. Thus, a basic form of compression could be used to generate the game graphics from a palette of these frequently used elements.</p>
 
@@ -59,4 +59,28 @@
 <p align="center"><b>Tile Color Palette Map Example (using 4 instead of 16 colors per palette)<b></p>
 </p>
 
-<p>That's a lot of indirection, somewhat convoluted, and requires a lot of processing in real time. But the amount of memory we save is more than worth the effort. Assuming we need all 256 color palettes (extremely unlikely), all 256 tile palettes (very unlikely), and a single tile map, we would only be consuming less than 15 kB of memory! </p>
+<p>That's a lot of indirection, somewhat convoluted, and requires a lot of processing in real time. But the amount of memory we save is more than worth the effort. Assuming we need all 256 color palettes (extremely unlikely), all 256 tile palettes (very unlikely), and a single tile map, we would still only be consuming less than 15 kB of memory!</p>
+
+<h2>Sprites</h2>
+
+<p>Tiles are great at reducing our memory footprint while still giving us a large amount of flexibility, but they come with their own constraints. The most obvious is that tiles can only be defined on the 8x8 pixel grid boundary. So you can't, for example, have a tile half in one tile map entry and half in another. This means that any dynamicism of tiles you want to implement have to be in units of 8 pixels horizontally or vertically, making for choppy movement. You can work around this by having multiple tiles in the tile palette map representing intermediate states of the tile transitioning between cells of the tile map, but the game logic to implement this can become dense and the amount of tile palette entries commensurately so. Enter sprites.</p>
+
+<p align="center">
+<br>
+<img src="https://i.imgur.com/xJjYB0g.png" alt="Sprite Map" align="center">
+<br>
+<p align="center"><b>Example Sprite Map<b></p>
+</p>
+
+<p>A sprite is a visual graphic element that is unbound by the tile map grid, i.e. it can be located at any discrete pixel coordinates. It also allows for effects such as transparency, mirroring, scaling, and more. Sprites can move freely around the game area and are usually used for player characters, enemies, and environmental elements which require more complex animation. The implementation of sprites is almost identical to that of tiles, with a palette of sprites and a palette of sprite colors (in some cases, the tile's palettes and colors are used for sprites as well). The only difference is how the positions and behavior of the sprites are defined. Instead of a tile map, we use a sprite attribute table.</p>
+
+<p align="center">
+<br>
+<img src="https://i.imgur.com/YftPuen.png" alt="Sprite Attribute Table" align="center">
+<br>
+<p align="center"><b>Example Sprite Attribute Table<b></p>
+</p>
+
+<h1>Conclusion</h1>
+
+<p>The </p>
