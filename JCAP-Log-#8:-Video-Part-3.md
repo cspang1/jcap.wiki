@@ -72,7 +72,7 @@
 <p align="center"><b>Example Sprite Map<b></p>
 </p>
 
-<p>A sprite is a visual graphic element that is unbound by the tile map grid, i.e. it can be located at any discrete pixel coordinates. It also allows for effects such as transparency, mirroring, scaling, and more. Sprites can move freely around the game area and are usually used for player characters, enemies, and environmental elements which require more complex animation. The implementation of sprites is almost identical to that of tiles, with a palette of sprites and a palette of sprite colors (in some cases, the tile's palettes and colors are used for sprites as well). The only difference is how the positions and behavior of the sprites are defined. Instead of a tile map, we use a sprite attribute table.</p>
+<p>A sprite is a visual graphic element that is unbound by the tile map grid, i.e. it can be located at any discrete pixel coordinates. It also allows for effects such as transparency, mirroring, scaling, and more. Sprites can move freely around the game area and are usually used for player characters, enemies, and environmental elements which require more complex animation. The implementation of sprites is almost identical to that of tiles, with a palette of sprites and a palette of sprite colors (in some cases, the tile's palettes and colors are used for sprites as well). The only difference is how the positions and behavior of the sprites are defined. Instead of a tile map, we use a sprite attribute table (SAT).</p>
 
 <p align="center">
 <br>
@@ -81,6 +81,8 @@
 <p align="center"><b>Example Sprite Attribute Table<b></p>
 </p>
 
+<p>The SAT is simply an array of LONG-sized (32-bit) entries, each entry representing one sprite. Each entry contains information on the sprite palette, sprite color palette, position, mirroring attributes, and others. During display, the graphics system iterates through the SAT and renders each sprite based on its attributes. Characteristics such as z-indexing (what sprites are in front of others) can be defined using bits of the SAT or can simply be based on the order the sprites appear in the table. Besides the effects such as mirroring and determining visibility, the sprites are ultimately processed in the exact same way as the tiles.</p>
+
 <h1>Conclusion</h1>
 
-<p>The </p>
+<p>The sprite and tile system is a classic, tried and true method for supporting robust graphics while minimizing memory overhead. While constraints are introduced by the paradigm, they are necessary and relatively insignificant compared to the results yielded. Leveraging this system, we'll be able to hit the optimum 640x480 resolution target without blowing out our hub RAM. The only thing left to do is implement it.</p>
