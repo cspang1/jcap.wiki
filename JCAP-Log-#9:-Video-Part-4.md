@@ -1,8 +1,10 @@
 <p align="center"><img src="https://i.imgur.com/mK8t9WK.jpg" alt="NES CPU-PPU Setup"></p>
 
-<h1>Implementing Video on the Propeller 1</h1>
+<h1>Video System Implementation</h1>
 
-<p>The first video mode to be developed is VGA, due to the wide availability and accessibility of VGA monitors for testing and verification. The question has arisen as to why I don't just re-purpose or reuse existing video drivers, and the answer is two-fold:</p>
+<p>We finally have all the information we need to fully implement a VGA arcade graphics system, minus one final critical consideration. The main and cog RAM sizes and their constraint of the graphics representation solution have already been addressed, however the Propeller 1 core clock as it pertains to the pixel clock represents one final technical hurdle to overcome, and will ultimately define the high-level architecture of the system.</p>
+
+<h2>Nanoseconds</h2>
 
 <p align="center">
 <br>
