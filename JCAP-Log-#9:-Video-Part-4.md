@@ -46,7 +46,7 @@
 
 <p align="center">
 <br>
-<img src="hhttps://i.imgur.com/pk5yS6w.jpg?1" alt="Multi-Prop Setup">
+<img src="https://i.imgur.com/pk5yS6w.jpg?1" alt="Multi-Prop Setup">
 <br>
 <p align="center"><b>Example Multi-Prop Setup</b></p>
 </p>
