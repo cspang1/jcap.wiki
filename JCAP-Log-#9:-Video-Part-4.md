@@ -24,7 +24,9 @@
 
 <h2>Bytes</h2>
 
-<p>Concerns about the size of our data manifests in a few places: the scanline buffer in each render cog, the main RAM scanline buffer they write to and the display cog reads from, the tile map which represents the screen area, and the scancode buffer which the display cog uses to read the main RAM scanline buffer longs and display them. As discussed in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%238:-Video-Part-3">Video Part 3</a>, given a 640x480 screen with a 1:1 tile map, we'd need to store </p>
+<p>Concerns about the size of our data manifests in a few places: the scanline buffer in each render cog, the main RAM scanline buffer they write to and the display cog reads from, the tile map which represents the screen area, and the scancode buffer which the display cog uses to read the main RAM scanline buffer longs and display them. As discussed in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%238:-Video-Part-3">Video Part 3</a>, given a 640x480 screen with a 1:1 tile map, we'd need over 9.5 kB of main RAM to store a single tile map. Taking up a third of our memory for a single map is not optimal. In the render cogs, we need to generate 640/4=160 longs, so we'd have to allocate 1/4th of cog RAM to that buffer. This is mirrored in main RAM, where it's less of a problem. As for the scancode, we would need 160*2=320 longs of buffer. That is pretty untenable.</p>
+
+<p>A solution to this problem actually arises from the fact that classic arcade games were far lower resolution than anything we see today. </p>
 
 <p align="center">
 <br>
