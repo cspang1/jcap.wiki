@@ -24,7 +24,7 @@
 
 <h2>Bytes</h2>
 
-<p></p>
+<p>Concerns about the size of our data manifests in a few places: the scanline buffer in each render cog, the main RAM scanline buffer they write to and the display cog reads from, the tile map which represents the screen area, and the scancode buffer which the display cog uses to read the main RAM scanline buffer longs and display them. As discussed in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%238:-Video-Part-3">Video Part 3</a>, given a 640x480 screen with a 1:1 tile map, we'd need to store </p>
 
 <p align="center">
 <br>
