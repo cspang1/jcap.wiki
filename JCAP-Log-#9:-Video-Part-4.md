@@ -6,7 +6,7 @@
 
 <h2>Colors</h2>
 
-<p>A critical constraint posed by the "direct" method of using <b>waitvid</b> discussed in [Video Part 2](https://github.com/cspang1/JCAP/wiki/JCAP-Log-%237:-Video-Part-2) is that each series of 16 pixels can only have 4 colors: 2 bits per pixel addressing one of the four color bytes. We need 16 colors per 8x8 pixel tile, which even if we only push out 8 pixels per <b>waitvid</b> we're still restricted to a 4 color palette. The solution to this problem is novel: simply switch the color palette with the pixel palette. By populating the color palette with the colors of the next four pixels, we can directly display them by <b>waitvid</b>ing each color sequentially, i.e. `waitvid   pixels, #%%3210`</p>
+<p>A critical constraint posed by the "direct" method of using <b>waitvid</b> discussed in [Video Part 2](https://github.com/cspang1/JCAP/wiki/JCAP-Log-%237:-Video-Part-2) is that each series of 16 pixels can only have 4 colors: 2 bits per pixel addressing one of the four color bytes. We need 16 colors per 8x8 pixel tile, which even if we only push out 8 pixels per <b>waitvid</b> we're still restricted to a 4 color palette. The solution to this problem is novel: simply switch the color palette with the pixel palette. By populating the color palette with the colors of the next four pixels, we can directly display them by <b>waitvid</b>ing each color sequentially, i.e. ` waitvid   pixels, #%%3210`</p>
 
 <h2>Nanoseconds</h2>
 
