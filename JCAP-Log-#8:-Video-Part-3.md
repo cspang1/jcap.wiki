@@ -39,7 +39,7 @@
 <p align="center"><b>Tile Mapping Example<b></p>
 </p>
 
-<p>By referencing fewer screen locations (i.e. tiles) with repetitive reference data (i.e. tile palettes and color palettes) we drastically reduce our graphics resources memory footprint. If we represent each tile in the tile map by one 16-bit word, and use 1 byte to index the tile palette and 1 byte to index the color palette, we can address 2^8 or 256 tiles in the tile palette and the same for the color palette while only using 30x40x2≈2kB of memory for the tile map (not taking into account the size of the palettes yet)! That's not bad at all, considering a major element of tile mapping is using fewer tile elements repetitively to build more complex graphics.</p>
+<p>By referencing fewer screen locations (i.e. tiles) with repetitive reference data (i.e. tile palettes and color palettes) we drastically reduce our graphics resources memory footprint. If we represent each tile in the tile map by one 16-bit word, and use 1 byte to index the tile palette and 1 byte to index the color palette, we can address 2^8 or 256 tiles in the tile palette and the same for the color palette while only using 60x80x2≈9.5kB of memory for the tile map (not taking into account the size of the palettes yet). That's not bad compared to bitmapping, considering a major element of tile mapping is using fewer tile elements repetitively to build more complex graphics. We'll actually decrease this footprint by a further factor of 4 by using upscaling in the next log.</p>
 
 <p align="center">
 <br>
