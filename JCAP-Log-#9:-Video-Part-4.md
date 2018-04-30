@@ -6,6 +6,10 @@
 
 <h2>Nanoseconds</h2>
 
+<p>It is in no way shape or form an exaggeration to say that the timing of this video system on the Propeller 1 comes down to single nanoseconds. Let's look at the numbers to find out why...</p>
+
+<p>Our 640x480 VGA pixel clock is 25.175 MHz, meaning our video generation circuit has to spit out a pixel every 40 nanoseconds. </p>
+
 <p align="center">
 <br>
 <img src="https://i.imgur.com/rfhdCrW.gif" alt="Propeller Video Output">
