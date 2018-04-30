@@ -20,9 +20,11 @@
 
 <p>Our 640x480 @ 60 Hz VGA pixel clock is 25.175 MHz, which means we're displaying a pixel every 40 nanoseconds, or a group of 4 every 160 nanoseconds. Using our "direct" method of pixel output discussed above - displaying 4 at a time - we'll need to have a <b>waitvid</b> being blocked every 40*4=160 nanoseconds. Between each <b>waitvid</b>, we also will need to perform a <b>rdlong</b> to retrieve the next 4 pixels from main RAM. We're excluding using a <b>djnz</b> to loop through the instructions, and instead we're generating all instructions into a monolithic region of scancode, as (you're about to see) we don't have time to perform a jump and we have the space in cog RAM to generate the scancode. A worst-case scenario <b>waitvid</b> takes 7 clock cycles from execution to pixels being pushed out of the video generator. A worst-case scenario <b>rdlong</b> takes 23 cycle, however because the intermediate <b>waitvid</b>s are only 7 cycles, we're always hitting the best case of 8 cycles.</p>
 
-<p>Assuming an 80 MHz core clock, where each instruction cycle is 12.5 ns, our reading and printing routine takes (8+7) x 12.5 = 188 nanoseconds. That means we're blowing our 160 ns deadline! Our 2-instruction routine cannot be any more efficient, at least without resorting to some nasty hacks that are difficult to understand and implement (a no-go for a project intended to be easily worked off of by all). So instead, we can simply increase the core clock! Some simple math, as well as community recommendations on overclock stability, leads us to an ideal clock speed of 104 MHz. At this speed, we have more than enough time to read and display each long.</p>
+<p>Assuming an 80 MHz core clock, where each instruction cycle is 12.5 ns, our reading and printing routine takes (8+7) x 12.5 = 188 nanoseconds. That means we're blowing our 160 ns deadline! Our 2-instruction routine cannot be any more efficient, at least not without resorting to some nasty hacks that are difficult to understand and implement (a no-go for a project intended to be easily worked off of by all). So instead, we can simply increase the core clock! Some simple math, as well as community recommendations on overclock stability, leads us to an ideal clock speed of 104 MHz. At this speed, we have more than enough time to read and display each long (almost 40 nanoseconds of headroom). The only consideration left is storing our data.</p>
 
 <h2>Bytes</h2>
+
+<p></p>
 
 <p align="center">
 <br>
