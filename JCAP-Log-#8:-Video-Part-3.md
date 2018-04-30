@@ -28,7 +28,7 @@
 <p align="center"><b>Zelda Tile Map<b></p>
 </p>
 
-<p>The underlying concept of the tile-mapped system is basically splitting the screen into fewer discrete areas of pixels, called tiles, and referencing those areas to a palette which represents the visual details of the tiles themselves. The screen area can feasibly be broken down into any dimensioned tiles, but the most common are 8x8 and 16x16 pixels. This means that a screen size of 640x480 broken down into 8x8 tiles will turn into a 40x30 tile screen, represented by a 40x30 tile map. Each tile can then be pointed at a tile in the tile palette which is rendered in that position by the graphics engine. This introduces the first major components of the tile map system: the tile map, tile palette map, and tile color palette map.</p>
+<p>The underlying concept of the tile-mapped system is basically splitting the screen into fewer discrete areas of pixels, called tiles, and referencing those areas to a palette which represents the visual details of the tiles themselves. The screen area can feasibly be broken down into any dimensioned tiles, but the most common are 8x8 and 16x16 pixels. This means that a screen size of 640x480 broken down into 8x8 tiles will turn into a 80x60 tile screen, represented by a 80x60 tile map. Each tile can then be pointed at a tile in the tile palette which is rendered in that position by the graphics engine. This introduces the first major components of the tile map system: the tile map, tile palette map, and tile color palette map.</p>
 
 <h3>Tile Map</h3>
 
