@@ -12,9 +12,23 @@
 
 <h2>Colors</h2>
 
+<p align="center">
+<br>
+<img src="https://i.imgur.com/shheR9Y.png" alt="6-bit Color Palette">
+<br>
+<p align="center"><b>6-bit Color Palette</b></p>
+</p>
+
 <p>A critical constraint posed by the "indirect" method of using <b>waitvid</b> discussed in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%237:-Video-Part-2">Video Part 2</a> is that each series of 16 pixels can only have 4 colors: 2 bits per pixel addressing one of the four color bytes. We need 16 colors per 8x8 pixel tile, which even if we only push out 8 pixels per <b>waitvid</b> we're still restricted to a 4 color palette. The solution to this problem is novel: simply switch the color palette with the pixel palette. By populating the color palette with the colors of the next four pixels, we can directly display them by <b>waitvid</b>ing each color sequentially, i.e. <code>waitvid   pixels, #%%3210</code>. This new paradigm works perfectly at giving us "full color", but requires more <b>waitvid</b>s per screen, an issue that will need to be addressed.</p>
 
 <h2>Nanoseconds</h2>
+
+<p align="center">
+<br>
+<img src="https://i.imgur.com/NfzkWIO.png" alt="Nanoseconds (xkcd)">
+<br>
+<p align="center"><b>There's a Relevant xkcd for Everything</b></p>
+</p>
 
 <p>It is in no way shape or form an exaggeration to say that the timing of this video system on the Propeller 1 comes down to single nanoseconds. Let's look at the numbers to find out why...</p>
 
@@ -30,13 +44,14 @@
 
 <h2>Propellers</h2>
 
+<p align="center">
+<br>
+<img src="hhttps://i.imgur.com/pk5yS6w.jpg?1" alt="Multi-Prop Setup">
+<br>
+<p align="center"><b>Example Multi-Prop Setup</b></p>
+</p>
+
 <p>The final question remains: how do we set up our display and render cogs? A lot of number crunching, optimization, trial, and error went into answering this question. Suffice to say - in order to implement our tile and sprite based video system - we need at least 5 render cogs in conjunction with our one display cog, giving us only two free cogs for everything else. Obviously, this is not practical in a system which also requires input, sound, and game code to be running. This means it's time to take another leaf out of the NES's book, and implement a CPU-GPU dual-processor system.</p>
 
 <p>The idea is simple: a primary CPU runs our game, input, and sound code while a secondary GPU runs our graphics code. The video data required for each frame is sent from the CPU to the GPU during the vertical sync period, and is used in the rendering and display of each frame. By offloading the graphics work to the GPU, we can also add another cog to the render pool to increase the amount of processing we can do. On both ends of the wire linking the microcontrollers, a single cog is running which performs the data transmission and reception. </p>
 
-<p align="center">
-<br>
-<img src="https://i.imgur.com/rfhdCrW.gif" alt="Propeller Video Output">
-<br>
-<p align="center"><b>Propeller Video Output</b></p>
-</p>
