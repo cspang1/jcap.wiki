@@ -19,7 +19,20 @@
 <p align="center"><b>6-bit Color Palette</b></p>
 </p>
 
-<p>A critical constraint posed by the "indirect" method of using <b>waitvid</b> discussed in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%237:-Video-Part-2">Video Part 2</a> is that each series of 16 pixels can only have 4 colors: 2 bits per pixel addressing one of the four color bytes. We need 16 colors per 8x8 pixel tile, which even if we only push out 8 pixels per <b>waitvid</b> we're still restricted to a 4 color palette. The solution to this problem is novel: simply switch the color palette with the pixel palette. By populating the color palette with the colors of the next four pixels, we can directly display them by <b>waitvid</b>ing each color sequentially, i.e. <code>waitvid   pixels, #%%3210</code>. This new paradigm works perfectly at giving us "full color", but requires more <b>waitvid</b>s per screen, an issue that will need to be addressed.</p>
+<p>A critical constraint posed by the "indirect" method of using <b>waitvid</b> discussed in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%237:-Video-Part-2">Video Part 2</a> is that each series of 16 pixels can only have 4 colors: 2 bits per pixel addressing one of the four color bytes. We need 16 colors per 8x8 pixel tile, which even if we only push out 8 pixels per <b>waitvid</b> we're still restricted to a 4 color palette. The solution to this problem is novel: simply switch the color palette with the pixel palette. By populating the color palette with the colors of the next four pixels, we can directly display them by <b>waitvid</b>ing each color sequentially, i.e. <code>waitvid   pixels, #%%3210</code>. This new paradigm works perfectly at giving us "full color", but requires more <b>waitvid</b>s per screen, a timing issue that will need to be addressed.</p>
+
+<p>But another drawback also reveals itself here: if we're firing <b>waitvid</b>s to synchronize all of our color and sync signals, then we're going to have to reserve 2 of the 8 video generator pins for the syncs, leaving us with only 6 bits of color (64 colors). Right? If we were lazy, then yes, we could simply drive the entire VGA protocol from a single video generator <b>VGroup</b> and be done with it at a 64 color limit. But, we're better than that, and a solution isn't <i>that</i> complex.</p>
+
+<p align="center">
+<br>
+<img src="https://i.imgur.com/J3TBGwZ.png" alt="8-bit HSync Calculations">
+<br>
+<p align="center"><b>Figuring It Out</b></p>
+</p>
+
+<p>The fundamental issue here is that in order to maintain <b>deterministically correct</b> VGA signal timing, every single <b>waitvid</b> must be either blocked or just-in-time. Every single <b>waitvid</b> spits out pixels for an amount of time we specify, and as the <b>wait</b> in <b>waitvid</b> implies, when the instruction is executed it will wait for the video generator to finish spitting out the previous pixels before it <i>immediately</i> starts spitting out the next. If the video generator isn't busy, then the <b>waitvid</b> will execute without delay. What this means is: as long as every <b>waitvid</b> we execute ends up being forced to wait (or ends up being executed at the exact last pixel clock from the previous <b>waitvid</b>), we will always be 100% certain of the timing of the various parts of the VGA signal. If we miss, and wait too long before firing a "next" <b>waitvid</b>, then our signal will be skewed by however much that delay is.</p>
+
+<p>The inevitable significance of this fact is that in order to guarantee signal integrity, we will need to control all 8 colors and both syncs with <b>waitvid</b> on the same cog (side note: we <i>could</i> do it with <b>waitcnt</b>s controlling the sync pins, but because the system clock (104 MHz) isn't an even multiple of the pixel clock (25.175 MHz) this solution would <b>not</b> be 100% deterministic). In comes an interesting quark/feature of the video generators: you can change <b>vcfg</b> on the fly (i.e. during pixel display) and the changes will be immediately implemented. This is in contrast to <b>vscl</b> which is only latched at <b>waitvid</b> execution. What this means is that we can be tricky and change the <b>VGroup</b> controlled by the video generator during display, essentially switching output from the color pins to the sync pins and vice versa. Combine this with some appropriate <b>outa</b> control of the sync pins, and we have ourselves a 100% deterministic 8-bit color VGA signal.</p>
 
 <h2>Nanoseconds</h2>
 
@@ -51,7 +64,7 @@
 <p align="center"><b>Example Multi-Prop Setup</b></p>
 </p>
 
-<p>The final question remains: how do we set up our display and render cogs? A lot of number crunching, optimization, trial, and error went into answering this question. Suffice to say - in order to implement our tile and sprite based video system - we need at least 5 render cogs in conjunction with our one display cog, giving us only two free cogs for everything else. Obviously, this is not practical in a system which also requires input, sound, and game code to be running. This means it's time to take another leaf out of the NES's book, and implement a CPU-GPU dual-processor system.</p>
+<p>The final question remains: how do we set up our display and render cogs? A lot of variables factor into this question, both</p>
 
 <p>The idea is simple: a primary CPU runs our game, input, and sound code while a secondary GPU runs our graphics code. The video data required for each frame is sent from the CPU to the GPU during the vertical sync period, and is used in the rendering and display of each frame. By offloading the graphics work to the GPU, we can also add another cog to the render pool to increase the amount of processing we can do. On both ends of the wire linking the microcontrollers, a single cog is running which performs the data transmission and reception. </p>
 
