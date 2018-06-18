@@ -47,7 +47,7 @@
 
 <p>Our 640x480 @ 60 Hz VGA pixel clock is 25.175 MHz, which means we're displaying a pixel every 40 nanoseconds, or a group of 4 every 160 nanoseconds. Using our "direct" method of pixel output discussed above - displaying 4 at a time - we'll need to have a <b>waitvid</b> being blocked every 40*4=160 nanoseconds. Between each <b>waitvid</b>, we also will need to perform a <b>rdlong</b> to retrieve the next 4 pixels from main RAM. We're excluding using a <b>djnz</b> to loop through the instructions, and instead we're generating all instructions into a monolithic region of scancode, as (you're about to see) we don't have time to perform a jump and we have the space in cog RAM to generate the scancode. A worst-case scenario <b>waitvid</b> takes 7 clock cycles from execution to pixels being pushed out of the video generator. A worst-case scenario <b>rdlong</b> takes 23 cycle, however because the intermediate <b>waitvid</b>s are only 7 cycles, we're always hitting the best case of 8 cycles.</p>
 
-<p>Assuming an 80 MHz core clock, where each instruction cycle is 12.5 ns, our reading and printing routine takes (8+7) x 12.5 = 188 nanoseconds. That means we're blowing our 160 ns deadline! Our 2-instruction routine cannot be any more efficient, at least not without resorting to some nasty hacks that are difficult to understand and implement (a no-go for a project intended to be easily worked off of by all). So instead, we can simply increase the core clock! Some simple math, as well as community recommendations on overclock stability, leads us to an ideal clock speed of 104 MHz. At this speed, we have more than enough time to read and display each long (almost 40 nanoseconds of headroom). The only consideration left is storing our data.</p>
+<p>Assuming an 80 MHz core clock, where each instruction cycle is 12.5 ns, our reading and printing routine takes (8+7) x 12.5 = 188 nanoseconds. That means we're blowing our 160 ns deadline! Our 2-instruction routine cannot be any more efficient, at least not without resorting to some nasty hacks that are difficult to understand and implement (a no-go for a project intended to be easily worked off of by all). So instead, we can simply increase the core clock! Some simple math, as well as community recommendations on overclock stability, leads us to an ideal clock speed of 104 MHz. At this speed, we have more than enough time to read and display each long (almost 40 nanoseconds of headroom).</p>
 
 <h2>Bytes</h2>
 
@@ -64,7 +64,38 @@
 <p align="center"><b>Example Multi-Prop Setup</b></p>
 </p>
 
-<p>The final question remains: how do we set up our display and render cogs? A lot of variables factor into this question, both</p>
+<p>The final question remains: how do we set up our display and render cogs? All of the previously analyzed factors come into play to answer this question, and then some. First is defining a graphics baseline:
 
-<p>The idea is simple: a primary CPU runs our game, input, and sound code while a secondary GPU runs our graphics code. The video data required for each frame is sent from the CPU to the GPU during the vertical sync period, and is used in the rendering and display of each frame. By offloading the graphics work to the GPU, we can also add another cog to the render pool to increase the amount of processing we can do. On both ends of the wire linking the microcontrollers, a single cog is running which performs the data transmission and reception. </p>
+<table>
+<caption>Sprites Baseline</caption>
+    <tr>
+       <th>Sprite Attribute Table Size</th>
+         <td>64</td>
+    </tr>
+    <tr>
+       <th>Sprites Per Line</th>
+          <td>16</td>
+    </tr>
+</table>
 
+These values were chosen around the NES, with some extra emphasis on sprites-per-scanline in order to support more complex games. After implementing the basic tile/sprite graphics system described in [JCAP Log #8: Video Part 3](https://github.com/cspang1/JCAP/wiki/JCAP-Log-%238:-Video-Part-3), it was determined through trial and error that a minimum of 5 render cogs was necessary to support this graphics baseline. Great, we can run 7 cogs for rendering and display and then cram the input and sound system and game and everything else into the last cog and call it a day!</p>
+
+<p align="center">
+<br>
+<img src="https://i.imgur.com/l7ot7Ys.jpg" alt="Tile/Sprite System in Action">
+<br>
+<p align="center"><b>Tile/Sprite System in Action</b></p>
+</p>
+
+<p>Yeah, no. As it turns out, this problem of handling so many subsystems in (relatively) under-powered semiconductor space is an old and solved one by none other than the NES itself: splitting the workload between two processors. The idea is simple: a primary CPU runs our game, input, and sound code while a secondary GPU runs our graphics code. The video data required for each frame is sent from the CPU to the GPU during the vertical sync period, and is used in the rendering and display of each frame. By offloading the graphics work to the GPU, we can also add another cog to the render pool to increase the amount of processing we can do.</p>
+
+<p align="center">
+<br>
+<img src="https://i.imgur.com/R9yxryZ.png" alt="Single-Ended NCO Counter Mode">
+<br>
+<p align="center"><b>Single-Ended NCO Counter Mode</b></p>
+</p>
+
+<p>On both ends of the line linking the microcontrollers, a single cog is running which performs the data transmission or reception. This data is transmitted by leveraging the cog counter module in single-ended NCO mode. This mode works much the same way as the PLL mode does in the sense that it uses the highest bit of the <b>phsa</b> register to control a GPIO pin. Therefore, by rotating our data bits through <b>phsa</b> one bit at a time for each long with a single 4-cycle <b>rol</b> instruction, we can achieve a theoretical serial data transmission rate equivalent to our processor instructions-per-second rate (IPS) of 26 Mbps (minus a bit over overhead between each long). However, we are limited on the reception side by the fact that we have to both capture and store each bit via a <b>test ... wc</b> and <b>rcl</b>. This effectively gives us an approximate data rate of 13 Mbps.</p>
+
+<p>But we have a lot of data to transmit. Between the time map, tile palettes, color palettes, and sprite palettes, it would take an entire frame to transmit them all! We can mediate this greatly by realizing that we will never need to modify the tile and sprite palettes, so we can store those statically on the GPU. Additionally we can initiate rendering before we've received everything, which requires both that we send all of the color palettes and sprite attribute table (SAT) before the tile map, and that we also finish sending at least the same number of tile map lines as there are render cogs in order to start. If we signal the CPU to start sending data immediately at the start of the vertical front porch, and we need to start rendering <i>N_RenderCogs</i> lines before the start of the next frame's visible video section, then we have <b>~1.23 ms</b> in which to send data. At that 13 Mbps data rate, we have enough time to transmit <b>~2 Kb</b> of graphics resources. Adhering to strictly power-of-two sizes, this means we have enough time to transmit our 6 lines of tile map, 32 color palettes each for tiles and sprites, and a 64-sprite SAT.</p>
