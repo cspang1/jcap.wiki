@@ -14,9 +14,9 @@
 
 <p align="center">
 <br>
-<img src="https://i.imgur.com/shheR9Y.png" alt="6-bit Color Palette">
+<img src="https://i.imgur.com/j4tc8Vo.png" alt="8-bit Color Palette">
 <br>
-<p align="center"><b>6-bit Color Palette</b></p>
+<p align="center"><b>8-bit Color Palette</b></p>
 </p>
 
 <p>A critical constraint posed by the "indirect" method of using <b>waitvid</b> discussed in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%237:-Video-Part-2">Video Part 2</a> is that each series of 16 pixels can only have 4 colors: 2 bits per pixel addressing one of the four color bytes. We need 16 colors per 8x8 pixel tile, which even if we only push out 8 pixels per <b>waitvid</b> we're still restricted to a 4 color palette. The solution to this problem is novel: simply switch the color palette with the pixel palette. By populating the color palette with the colors of the next four pixels, we can directly display them by <b>waitvid</b>ing each color sequentially, i.e. <code>waitvid   pixels, #%%3210</code>. This new paradigm works perfectly at giving us "full color", but requires more <b>waitvid</b>s per screen, a timing issue that will need to be addressed.</p>
