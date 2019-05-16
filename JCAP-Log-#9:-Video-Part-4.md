@@ -91,7 +91,7 @@
     </tr>
 </table>
 
-<p>These values are the most critical in determining how much time it takes to render a single scanline - chosen partly based on those of the NES - with some extra emphasis on sprites-per-scanline in order to support more complex games. After implementing the basic tile/sprite graphics system described in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%238:-Video-Part-3">Video Part 3</a>, it was determined through timing analysis that a minimum of 5 render cogs was necessary to support this baseline without blowing our render deadline (still generating pixel data when the display cog needs it). Great, then we can run 7 cogs for rendering and display and then cram the input and sound system and game and everything else into the last cog and call it a day!</p>
+<p>These values - chosen partly based on features of the NES - are the most critical in determining how much time it takes to render a single scanline, with some extra emphasis on sprites-per-scanline in order to support more complex games. After implementing the basic tile/sprite graphics system described in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%238:-Video-Part-3">Video Part 3</a>, it was determined through timing analysis that a minimum of 5 render cogs was necessary to support this baseline without blowing our render deadline (still generating pixel data when the display cog needs it). Great, then we can run 7 cogs for rendering and display and then cram the input and sound system and game and everything else into the last cog and call it a day!</p>
 
 <p align="center">
 <br>
