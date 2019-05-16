@@ -73,21 +73,13 @@
 <p align="center"><b>Example Multi-Prop Setup</b></p>
 </p>
 
-<p>The final question remains: how do we set up our display and render cogs? All of the previously analyzed factors come into play to answer this question, and then some. First lets define a graphics baseline:
+<p>The final question remains: how do we set up our display and render cogs? All of the previously analyzed factors come into play to answer this question, and then some. First lets define a graphics baseline:</p>
 
 <table>
 <caption>Graphics Baseline</caption>
     <tr>
-       <th>Tile Map Size</th>
-         <td>40x30 tiles</td>
-    </tr>
-    <tr>
-       <th>Sprite Color Palette Size</th>
-         <td>64 palettes</td>
-    </tr>
-    <tr>
-       <th>Sprite Palette Size</th>
-         <td>32 palettes</td>
+       <th>Tiles Per Scanline</th>
+         <td>40</td>
     </tr>
     <tr>
        <th>Sprite Attribute Table Size</th>
@@ -99,7 +91,7 @@
     </tr>
 </table>
 
-These values were chosen around the NES, with some extra emphasis on sprites-per-scanline in order to support more complex games. After implementing the basic tile/sprite graphics system described in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%238:-Video-Part-3">Video Part 3</a>, it was determined through timing analysis that a minimum of 5 render cogs was necessary to support this baseline. Great, we can run 7 cogs for rendering and display and then cram the input and sound system and game and everything else into the last cog and call it a day!</p>
+<p>These values are the most critical in determining how much time it takes to render a single scanline - chosen partly based on those of the NES - with some extra emphasis on sprites-per-scanline in order to support more complex games. After implementing the basic tile/sprite graphics system described in <a href="https://github.com/cspang1/JCAP/wiki/JCAP-Log-%238:-Video-Part-3">Video Part 3</a>, it was determined through timing analysis that a minimum of 5 render cogs was necessary to support this baseline without blowing our render deadline (still generating pixel data when the display cog needs it). Great, then we can run 7 cogs for rendering and display and then cram the input and sound system and game and everything else into the last cog and call it a day!</p>
 
 <p align="center">
 <br>
@@ -108,7 +100,7 @@ These values were chosen around the NES, with some extra emphasis on sprites-per
 <p align="center"><b>Tile/Sprite System in Action</b></p>
 </p>
 
-<p>Yeah, no. With the P1's shedding of interrupts and adoption of multiprocessing comes the restriction of running multiple time-sensitive processes in a single processor. There's no way - without creating an absolute abomination of spaghetti code soup - to poll inputs at the right time while playing sounds at the right time which themselves will be necessarily dependant on precise timing to produce accurate PWM signals and around all of that executing game code which has to sequence and execute these subroutines seamlessly. So within the constraints of the hardware as we have defined it thus far, something would have to give to make our system viable: reducing our graphics fidelity, removing sound altogeter, or throwing out our serialized input system and hard-wiring all inputs. Needless to say, none of these things are going to happen. Yes, we could take a hit in graphics quality, but honestly at some point the result simply becomes underwhelming. This means, inevitably, we need more hardware.</p>
+<p>Yeah, no. With the P1's shedding of interrupts and adoption of multiprocessing comes the restriction of running multiple time-sensitive processes in a single cog. There's no way - without creating an absolute abomination of spaghetti code soup - to poll inputs at the right time while playing sounds at the right time which themselves will be necessarily dependant on precise timing to produce accurate PWM signals and around all of that executing game code which has to sequence and execute these subroutines seamlessly. So within the constraints of the hardware as we have defined it thus far, something would have to give to make our system viable: reducing our graphics fidelity, removing sound altogether, or throwing out our serialized input system and hard-wiring all inputs. Needless to say, none of these things are going to happen. Yes, we could take a hit in graphics quality, but honestly at some point the result simply becomes underwhelming. This means, inevitably, we need more hardware.</p>
 
 <p>As it turns out, this problem of handling so many subsystems in (relatively) under-powered semiconductor space is an old and solved one by none other than the NES itself: splitting the workload between two processors. The idea is simple: a primary CPU runs our game, input, and sound code while a secondary GPU runs our graphics code. The video data required for each frame is sent from the CPU to the GPU during the vertical sync period, and is used in the rendering and display of each frame. By offloading the graphics work to the GPU, we can also add another cog to the render pool to increase the amount of processing we can do.</p>
 
@@ -119,6 +111,8 @@ These values were chosen around the NES, with some extra emphasis on sprites-per
 <p align="center"><b>Single-Ended NCO Counter Mode</b></p>
 </p>
 
-<p>On both ends of the line linking the microcontrollers, a single cog is running which performs the data transmission or reception. Now, there a myriad ways to skin the cat of high-speed serial data transmission. The most simple of these will load a <b>long</b> to be transmitted, and using the <b>phsx</b> register of a counter in single-ended NCO mode to rotate the long around placing each bit on the wire every 4 clock cycles, however with the reception side taking longer due to the need to both poll AND store the bits. However, thanks to the work of <a href="https://github.com/konimaru">Marko Lukat</a>, we have an even faster method which utilizes a counter module on the reception side as well, both polling AND storing the data in virtually the same instruction (details and original source of his implementation can be found here <a href="http://forums.parallax.com/discussion/110325/fyi-single-wire-high-speed-serial-link-updated-20110514">here</a>). With his solution, we can achieve transmission speeds approaching 26 Mbps</p>
+<p>In this scenario, we now have to deal with transmitting date from one P1 to the other. Fortunately there a myriad ways to skin the cat of high-speed serial data transmission. The most simple of these will load a <b>long</b> to be transmitted, and using the <b>phsx</b> register of a counter in single-ended NCO mode, rotate the long around place each bit on the wire every 4 clock cycles (however, with the reception side taking longer due to the need to both poll AND store the bits). Thanks to the work of <a href="https://github.com/konimaru">Marko Lukat</a> though, we have an even faster method which utilizes a counter module on the reception side as well, both polling AND storing the data in virtually the same instruction (details and original source of his implementation can be found here <a href="http://forums.parallax.com/discussion/110325/fyi-single-wire-high-speed-serial-link-updated-20110514">here</a>). With his solution, we can achieve transmission speeds approaching 26 Mbps</p>
 
-<p>But we have a lot of data: between the tile map (XXX bit), tile palettes, color palettes, and sprite palettes, we have XXXXXXX bits of data to transmit! We can mediate this greatly by realizing that we will never need to modify the tile and sprite palettes, so we can store those statically on the GPU. Additionally we can initiate rendering before we've received everything, which requires both that we send all of the color palettes and sprite attribute table (SAT) before the tile map, and that we also finish sending at least the same number of tile map lines as there are render cogs in order to start. If we signal the CPU to start sending data immediately at the start of the vertical front porch, and we need to start rendering <i>N_RenderCogs</i> lines before the start of the next frame's visible video section, then we have <b>~1.23 ms</b> in which to send data. At that <b>13 Mbps</b> data rate, we have enough time to transmit <b>~2 Kb</b> of graphics resources. Adhering to strictly power-of-two sizes, this means we have enough time to transmit our first 6 lines of tile map, 32 color palettes each for tiles and sprites, and a 64-sprite SAT.</p>
+<p>But we have a lot of data: between the tile map (2.4 KB), tile palettes (up to 8.192 KB), color palettes (~0.5 KB), and sprite palettes (also up to 8.192 KB), we would have almost 20 KB of data to transmit if we sent it all. Additionally, all of this data would need to be sent during a blanking period on the screen, specifically the longest one: the vertical sync period. If there are 6 render cogs, then we would need to start rendering at least 6 lines before active video started to give them time to be generated. Based on <a href="http://tinyvga.com/vga-timing/640x480@60Hz">the timing of the 640x480 VGA standard</a>, this means we would have <b>0.31777557100298 ms + 0.063555114200596 ms + 1.0486593843098 ms - (31.777557100298 us * 6) = 1.239 ms</b> (front porch + sync pulse + back porch - 6 lines of head start) to transmit all the data necessary. At our maximum transmission speed of 26 Mbps, it would take 5 times that long to transmit our 20 KB of data! This simply won't do.</p>
+
+<p>Fortunately, we can mediate this greatly by realizing that we will never need to modify the tile and sprite palettes. These elements will always remain the same, so don't need to be refreshed or reloaded every frame, and we can therefore store those statically on the GPU. With color palettes, we can modify them on the fly to achieve some advanced animations, so we still want to send those every frame. The Tile Map and SAT need to be sent every frame as they are dynamic structures. But by removing the sprite and tile palettes, we can remove ~16.5 KB of data from our stream. This results in a payload of only ~3 KB, which could be transmitted in time at speeds as low as 20 Mbps, well within our transfer system specs.</p>
