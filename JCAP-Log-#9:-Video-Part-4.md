@@ -79,7 +79,7 @@
 <caption>Graphics Baseline</caption>
     <tr>
        <th>Tiles Per Scanline</th>
-         <td>40</td>
+         <td>40 tiles</td>
     </tr>
     <tr>
        <th>Sprite Attribute Table Size</th>
