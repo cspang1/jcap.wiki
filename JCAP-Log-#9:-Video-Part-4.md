@@ -119,4 +119,4 @@
 
 <h1>Conclusion</h1>
 
-<p>These past 4 sections have covered an immense amount of ground...</p>
+<p>These past 4 sections have covered an immense amount of ground: how video is represented on the screen electronically in terms of various output standards, how it can be generated with our Propeller microcontroller, how high-fidelity graphics can be generated and stored with limited memory available, and how we can display our graphics with similar constraints. All of these considerations and more take inspiration for their solutions from the extensive history of working with limited hardware to create robust effects. Incorporating these paradigms into our project results in a graphics system with capabilities even greater than the NES and arcade systems of the time.</p>
