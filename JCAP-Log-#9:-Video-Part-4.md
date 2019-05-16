@@ -49,9 +49,14 @@
 
 <p>Assuming an 80 MHz core clock, where each instruction cycle is 12.5 ns, our reading and printing routine takes (8+7) x 12.5 = 188 nanoseconds. That means we're blowing our 160 ns deadline! Our 2-instruction routine cannot be any more efficient, at least not without resorting to some nasty hacks that are difficult to understand and implement (a no-go for a project intended to be easily worked off of by all). With this execution routine already at its minimal cycle count, the only other possible way to meet our deadlines is to somehow execute the instructions <i>faster</i>. Fortunately, this is actually an incredibly easy solution to implement - we can simply increase the core clock speed.</p>
 
-<-- INSERT P8X CLOCK SPEED DIAGRAM HERE -->
+<p align="center">
+<br>
+<img src="https://i.imgur.com/xRbXdjO.png" alt="P1 Clock Speed Range">
+<br>
+<p align="center"><b>Max P1 Clock Speed vs. Temperature</b></p>
+</p>
 
-<p>The standard, "most stable" combination of crystal oscillator and internal PLL results in the so-far assumed system clock of 80 MHz. However, the P1 has been proven to be stable up to clock speeds as high as 120 MHz! However, for the sake of guaranteed stability (and based on community recommendations) we can choose an ideal clock speed of 104 MHz. At this clock rate, we have more than enough time to read and display each long (almost 40 nanoseconds of headroom).</p>
+<p>The standard, "most stable" combination of crystal oscillator and internal PLL results in the so-far assumed system clock of 80 MHz. However, the P1 has been proven to be stable up to clock speeds as high as 120 MHz (see diagram above)! However, for the sake of guaranteed stability (and based on community recommendations) we can choose an ideal clock speed of 104 MHz. At this clock rate, we have more than enough time to read and display each long (almost 40 nanoseconds of headroom).</p>
 
 <h2>Bytes</h2>
 
