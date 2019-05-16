@@ -76,14 +76,26 @@
 <p>The final question remains: how do we set up our display and render cogs? All of the previously analyzed factors come into play to answer this question, and then some. First lets define a graphics baseline:
 
 <table>
-<caption>Sprites Baseline</caption>
+<caption>Graphics Baseline</caption>
+    <tr>
+       <th>Tile Map Size</th>
+         <td>40x30 tiles</td>
+    </tr>
+    <tr>
+       <th>Sprite Color Palette Size</th>
+         <td>64 palettes</td>
+    </tr>
+    <tr>
+       <th>Sprite Palette Size</th>
+         <td>32 palettes</td>
+    </tr>
     <tr>
        <th>Sprite Attribute Table Size</th>
-         <td>64</td>
+         <td>64 entries</td>
     </tr>
     <tr>
        <th>Sprites Per Line</th>
-          <td>16</td>
+          <td>16 sprites</td>
     </tr>
 </table>
 
